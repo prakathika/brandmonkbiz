@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,6 +8,8 @@ import CustomCursor, { CursorMode } from "@/components/CustomCursor";
 import FounderSection from "@/components/FounderSection";
 import FutureCyclingWord from "@/components/FutureCyclingWord";
 import AboutUsSection from "@/components/AboutUsSection";
+import Beams from "@/components/Beams";
+import Lenis from "lenis";
 
 const galleryImages: ImageItem[] = [
   { src: "/gallery/img  (1).webp", alt: "Brandmonk Identity 1" },
@@ -94,10 +96,18 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    if (phase !== "homepage") {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+  }, [phase]);
+
   const letters = "BRANDMONK.BIZ".split("");
 
   return (
-    <div className={`relative h-screen bg-[#0d0d0d] overflow-x-hidden font-sans text-white ${phase === "homepage" ? "overflow-y-auto snap-y snap-mandatory scroll-smooth" : "overflow-y-hidden"}`}>
+    <div className="relative min-h-screen bg-[#0d0d0d] overflow-x-hidden font-sans text-white">
       {/* UNIFIED CUSTOM CURSOR */}
       <CustomCursor mode={phase === "homepage" ? cursorMode : "hidden"} />
 
@@ -301,53 +311,67 @@ const heroGroup2 = ["people.", "investors.", "patients.", "dwellers.", "explorer
 
 const businessAreas = [
   {
-    title: "Guiding Process & Plans",
-    eyebrow: "Advisory",
-    image: "/images/consult.png",
-    description:
-      "Structured business guidance for founders, teams, and operators who need sharper planning, positioning, and execution paths.",
-  },
-  {
-    title: "Electronics & Infrastructure Systems",
-    eyebrow: "Systems",
-    image: "/images/VT.png",
-    description:
-      "Integrated technology and infrastructure support for modern business environments, operations, and connected experiences.",
-  },
-  {
-    title: "Construction & Development",
-    eyebrow: "Built Environment",
-    image: "/images/REAL ESTATE.png",
-    description:
-      "Development-led solutions for real estate, construction planning, project branding, and business growth across built spaces.",
-  },
-  {
-    title: "Holidays & Homestays",
-    eyebrow: "Hospitality",
-    image: "/images/RESTAURANT CONSULT.png",
-    description:
-      "Experience-first hospitality strategies for stays, destinations, and local brands that need trust, discovery, and repeat demand.",
-  },
-  {
-    title: "Events & Hospitality",
-    eyebrow: "Experiences",
-    image: "/images/F and B.png",
-    description:
-      "Event, restaurant, and hospitality concepts shaped through operations, brand experience, launch strategy, and audience connection.",
-  },
-  {
-    title: "Product Houses",
-    eyebrow: "Commerce",
-    image: "/images/ZUTAIL.png",
-    description:
-      "Product-led business systems for retail, fashion, digital commerce, and venture-backed brand portfolios.",
-  },
-  {
-    title: "Corporate Goods & Media",
-    eyebrow: "Brand Network",
+    title: "Brandmonk Academy",
+    eyebrow: "Education",
     image: "/images/BMA.png",
+    prompt:
+      "modern digital marketing academy classroom, students learning AI and marketing tools, futuristic education hub in India, warm cinematic lighting, professional photography, tech-savvy learning environment",
     description:
-      "Media, brand assets, and corporate communication systems designed to make business offerings clearer, sharper, and easier to scale.",
+      "Coimbatore's leading agency-based digital marketing institute offering an AI-integrated digital marketing program with practical projects and placement support. India's first dedicated digital marketing academy, focused on making learners employable in the digital era.",
+  },
+  {
+    title: "Brandmonk Consulting",
+    eyebrow: "Hospitality",
+    image: "/images/F and B.png",
+    prompt:
+      "modern upscale restaurant interior and professional kitchen, hospitality business consulting, chefs planning menu, elegant dining space, warm golden tones, cinematic professional photography",
+    description:
+      "Business, technology, and digital transformation consulting for the hospitality industry. Founded in 2017 in Bengaluru, creating scalable sustainable restaurants through menu engineering, staff training, kitchen design, interior planning, vendor supply chain, and strategic marketing.",
+  },
+  {
+    title: "Digital Learners Hub",
+    eyebrow: "EdTech",
+    image: "/images/DLH.png",
+    prompt:
+      "diverse students learning online with laptops and tablets, multilingual digital education platform, modern virtual classroom, bright inspiring atmosphere, professional photography",
+    description:
+      "An online education platform committed to making quality education accessible to everyone through courses offered in multiple languages. Focused on practical, skill-based learning that bridges the gap between education and employability with real-world, hands-on experience.",
+  },
+  {
+    title: "Gradezze",
+    eyebrow: "Education",
+    image: "/images/gradeze.png",
+    prompt:
+      "happy Indian students celebrating college admission success, university campus background, education guidance counseling, bright hopeful future, cinematic vibrant photography",
+    description:
+      "A guidance and admission platform helping students navigate college selection, career pathways, and educational opportunities with expert-backed counseling and streamlined admissions support.",
+  },
+  {
+    title: "Restaurant Consulting",
+    eyebrow: "Restaurant Services",
+    image: "/images/RESTAURANT CONSULT.png",
+    prompt:
+      "professional restaurant consulting team reviewing menu and kitchen design blueprints, modern culinary workspace, strategic business planning, elegant professional atmosphere",
+    description:
+      "Comprehensive restaurant consulting services including vendor supply chain, staff training and recruitment, restaurant SOP development, interior and kitchen designing, menu engineering, and branding and marketing strategy. End-to-end support from concept planning through execution.",
+  },
+  {
+    title: "Zutail",
+    eyebrow: "Pet Care",
+    image: "/images/ZUTAIL.png",
+    prompt:
+      "professional pet groomer caring for a happy golden retriever dog at home doorstep, cozy pet care service, warm friendly atmosphere, soft natural light, South India home setting",
+    description:
+      "South India's largest pet grooming brand with 8+ years of experience and 85,000+ happy customers, offering comprehensive doorstep pet grooming and care services. Committed to social responsibility by donating a portion of fees to pet NGOs and rescue shelters.",
+  },
+  {
+    title: "Zika Design",
+    eyebrow: "Interior Design",
+    image: "/images/ZIKA designs.png",
+    prompt:
+      "luxury elegant interior design living room and bedroom, premium residential space, sophisticated modern aesthetics, soft natural lighting, classy Indian home decor, professional architecture photography",
+    description:
+      "A renowned design firm with 5 years of experience specializing in customized elegant and classy interior designs reflecting clients' unique taste and personality. Focused on comfort and health, with a portfolio spanning bedroom, kitchen, and ceiling designs.",
   },
 ];
 
@@ -360,8 +384,195 @@ interface HomepageProps {
 function Homepage({ active, setCursorMode }: HomepageProps) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero-section");
+  const activeSectionRef = useRef("hero-section");
+  const lenisRef = useRef<Lenis | null>(null);
   const [aboutDrawerOpen, setAboutDrawerOpen] = useState(false);
   const lastClosedTime = useRef(0);
+  const isScrollingRef = useRef(false);
+
+  useEffect(() => {
+    activeSectionRef.current = activeSection;
+  }, [activeSection]);
+
+  // Track active section via IntersectionObserver
+  useEffect(() => {
+    if (!active) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    const ids = ["hero-section", "founder", "business", "gallery", "contact"];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [active]);
+
+  // Initialize Lenis smooth scroll
+  useEffect(() => {
+    if (!active) return;
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.5,
+    });
+
+    lenisRef.current = lenis;
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, [active]);
+
+  // Stop/Start Lenis scrolling based on About Us drawer state
+  useEffect(() => {
+    if (!active) return;
+    if (aboutDrawerOpen) {
+      lenisRef.current?.stop();
+    } else {
+      lenisRef.current?.start();
+    }
+  }, [active, aboutDrawerOpen]);
+
+  // Handle scroll transitions programmatically
+  useEffect(() => {
+    if (!active) return;
+
+    let touchStartY = 0;
+    const sections = ["hero-section", "founder", "business", "gallery", "contact"];
+
+    const handleScrollTransition = (direction: "down" | "up") => {
+      if (isScrollingRef.current) return;
+
+      const currentIdx = sections.indexOf(activeSectionRef.current);
+      if (currentIdx === -1) return;
+
+      if (direction === "down") {
+        // Standard down
+        if (currentIdx < sections.length - 1) {
+          isScrollingRef.current = true;
+          
+          const nextSection = sections[currentIdx + 1];
+          lenisRef.current?.scrollTo(`#${nextSection}`, {
+            duration: 1.2,
+            onComplete: () => {
+              isScrollingRef.current = false;
+            }
+          });
+        }
+      } else {
+        // Standard up
+        if (currentIdx > 0) {
+          isScrollingRef.current = true;
+          const prevSection = sections[currentIdx - 1];
+          lenisRef.current?.scrollTo(`#${prevSection}`, {
+            duration: 1.2,
+            onComplete: () => {
+              isScrollingRef.current = false;
+            }
+          });
+        }
+      }
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.closest("button") || target.closest("a") || target.closest("input") || target.closest("select") || target.closest("textarea")) {
+        return;
+      }
+
+      // When the drawer is open, block ALL background scroll.
+      // Drawer wheel events never reach here because the drawer div
+      // calls e.stopPropagation() on its own onWheel handler, so Lenis
+      // and this handler are bypassed for events inside the drawer.
+      if (aboutDrawerOpen) {
+        e.preventDefault();
+        return;
+      }
+
+      if (isScrollingRef.current) {
+        e.preventDefault();
+        return;
+      }
+
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 1) return;
+
+      if (e.deltaY > 0) {
+        handleScrollTransition("down");
+      } else {
+        handleScrollTransition("up");
+      }
+    };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.closest("button") || target.closest("a") || target.closest("input") || target.closest("select") || target.closest("textarea")) {
+        return;
+      }
+
+      // Drawer touch events are stopped at the drawer element level;
+      // only backdrop/background touches reach here – block them.
+      if (aboutDrawerOpen) {
+        e.preventDefault();
+        return;
+      }
+
+      if (isScrollingRef.current) {
+        e.preventDefault();
+        return;
+      }
+
+      const touchEndY = e.touches[0].clientY;
+      const deltaY = touchStartY - touchEndY; // Positive is swipe up (scroll down)
+
+      e.preventDefault();
+      if (Math.abs(deltaY) < 5) return;
+
+      if (deltaY > 0) {
+        handleScrollTransition("down");
+      } else {
+        handleScrollTransition("up");
+      }
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+    };
+  }, [active, aboutDrawerOpen]);
 
 
   return (
@@ -380,17 +591,17 @@ function Homepage({ active, setCursorMode }: HomepageProps) {
         <div className="flex w-full items-center justify-center">
           {/* Desktop Navbar Links */}
           <div className="hidden md:flex items-center gap-6 text-[13px] font-black uppercase tracking-[0.22em]">
-            <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>HOME</button>
+            <button type="button" onClick={() => lenisRef.current?.scrollTo("#hero-section", { duration: 1.2 })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>HOME</button>
             <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
             <button type="button" onClick={() => setAboutDrawerOpen(true)} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>ABOUT</button>
             <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <a href="#founder" className={`font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors`}>FOUNDER</a>
+            <button type="button" onClick={() => lenisRef.current?.scrollTo("#founder", { duration: 1.2 })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>FOUNDER</button>
             <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <a href="#business" className={`font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors`}>BUSINESS</a>
+            <button type="button" onClick={() => lenisRef.current?.scrollTo("#business", { duration: 1.2 })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>BUSINESS</button>
             <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <a href="#gallery" className={`font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors`}>GALLERY</a>
+            <button type="button" onClick={() => lenisRef.current?.scrollTo("#gallery", { duration: 1.2 })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>GALLERY</button>
             <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <a href="#contact" className={`font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors`}>CONTACT</a>
+            <button type="button" onClick={() => lenisRef.current?.scrollTo("#contact", { duration: 1.2 })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>CONTACT</button>
           </div>
 
           {/* Mobile Menu Toggle + Waveform Bars */}
@@ -436,9 +647,20 @@ function Homepage({ active, setCursorMode }: HomepageProps) {
       </nav>
 
       {/* SECTION 1: HERO CONTAINER */}
-      <section className="h-screen w-full flex flex-col justify-between relative p-8 md:p-16 lg:p-24 select-none overflow-hidden bg-black text-white snap-start snap-always">
-        {/* Background Soft Glow */}
-        <div className="absolute inset-0 bg-black pointer-events-none" />
+      <section id="hero-section" className="h-screen w-full flex flex-col justify-between relative p-8 md:p-16 lg:p-24 select-none overflow-hidden bg-black text-white snap-start snap-always">
+        {/* Beams Background */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <Beams
+            beamWidth={2}
+            beamHeight={15}
+            beamNumber={12}
+            lightColor="#F5A800"
+            speed={2}
+            noiseIntensity={1.75}
+            scale={0.2}
+            rotation={0}
+          />
+        </div>
 
         {/* Top spacer */}
         <div />
@@ -493,7 +715,10 @@ function Homepage({ active, setCursorMode }: HomepageProps) {
 
       <GalleryHomeSection theme={theme} setCursorMode={setCursorMode} />
 
-      <ContactHomeSection setCursorMode={setCursorMode} />
+      <ContactHomeSection 
+        setCursorMode={setCursorMode} 
+        scrollToForm={() => lenisRef.current?.scrollTo("#contact-form-section", { duration: 1.2 })}
+      />
 
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
@@ -622,10 +847,17 @@ function GalleryHomeSection({
 }
 
 
-function ContactHomeSection({ setCursorMode }: { setCursorMode: (mode: CursorMode) => void }) {
+function ContactHomeSection({ 
+  setCursorMode,
+  scrollToForm,
+}: { 
+  setCursorMode: (mode: CursorMode) => void;
+  scrollToForm: () => void;
+}) {
   const [submitted, setSubmitted] = useState(false);
   const [email, setEmail] = useState("");
   const [emailSubmitted, setEmailSubmitted] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -684,21 +916,17 @@ function ContactHomeSection({ setCursorMode }: { setCursorMode: (mode: CursorMod
       onMouseLeave={() => setCursorMode("dot")}
     >
       {/* SCREEN 1: HERO BANNER */}
-      <div className="bg-black px-6 py-24 text-white md:px-10 md:py-32 lg:px-16 h-screen flex flex-col justify-center relative overflow-hidden border-b border-white/[0.05] snap-start snap-always">
+      <div 
+        onClick={(e) => {
+          const target = e.target as HTMLElement;
+          if (target.closest("input") || target.closest("button")) return;
+          scrollToForm();
+        }}
+        className="bg-black px-6 py-24 text-white md:px-10 md:py-32 lg:px-16 h-screen flex flex-col justify-center relative overflow-hidden border-b border-white/[0.05] snap-start snap-always cursor-pointer"
+      >
         <div className="mx-auto flex w-full max-w-7xl flex-col justify-center gap-12">
           <h2 className="font-sans text-[8vw] sm:text-[9vw] lg:text-[10vw] font-black leading-[0.95] tracking-tight text-white uppercase select-none flex flex-col">
-            <span className="flex items-center gap-4 sm:gap-6 flex-wrap">
-              <span>Let&apos;s</span>
-              <button
-                type="button"
-                onClick={() => {
-                  document.getElementById("contact-form-section")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="inline-flex items-center gap-1.5 bg-white hover:bg-neutral-200 text-black text-[11px] sm:text-[13px] md:text-[15px] font-black px-4 py-1.5 sm:px-5 sm:py-2.5 rounded-full uppercase tracking-[0.18em] transition-colors duration-200 cursor-pointer shadow-md select-none h-fit"
-              >
-                Let&apos;s Chat &rarr;
-              </button>
-            </span>
+            <span>Let&apos;s</span>
             <span>
               <FutureCyclingWord color="#ffffff" />
             </span>
@@ -761,21 +989,57 @@ function ContactHomeSection({ setCursorMode }: { setCursorMode: (mode: CursorMod
               <input type="tel" placeholder="Phone" aria-label="Phone" value={form.phone} onChange={(e) => handleChange("phone", e.target.value)} className={inputClass} />
               <input required type="email" placeholder="Email*" aria-label="Email" value={form.email} onChange={(e) => handleChange("email", e.target.value)} className={inputClass} />
               <input required placeholder="Pincode*" aria-label="Pincode" value={form.pincode} onChange={(e) => handleChange("pincode", e.target.value)} className={inputClass} />
-              <select
-                value={form.about}
-                onChange={(e) => handleChange("about", e.target.value)}
-                aria-label="I'd like to chat about"
-                className={`${inputClass} cursor-pointer appearance-none pr-8 ${!form.about ? "font-bold text-neutral-500" : ""}`}
-              >
-                <option value="" disabled className="bg-[#0d0d0d] text-neutral-500">
-                  I&apos;d like to chat about
-                </option>
-                <option value="Brand Identity" className="bg-[#0d0d0d] text-white">Brand Identity</option>
-                <option value="Digital Experience" className="bg-[#0d0d0d] text-white">Digital Experience</option>
-                <option value="Marketing Strategy" className="bg-[#0d0d0d] text-white">Marketing Strategy</option>
-                <option value="Web Development" className="bg-[#0d0d0d] text-white">Web Development</option>
-                <option value="Other" className="bg-[#0d0d0d] text-white">Other</option>
-              </select>
+              <div className="relative">
+                {/* Trigger Row */}
+                <button
+                  type="button"
+                  onClick={() => setIsAboutOpen((prev) => !prev)}
+                  className="w-full flex items-center justify-between border-b border-white/20 text-white text-xl md:text-2xl lg:text-3xl py-4 outline-none transition-colors text-left font-bold cursor-pointer"
+                >
+                  <span className={!form.about ? "text-neutral-500" : "text-white"}>
+                    {form.about || "I'd like to chat about"}
+                  </span>
+                  {/* Straight downward-pointing custom arrow ↓ */}
+                  <svg
+                    viewBox="0 0 24 24"
+                    className={`h-5 w-5 stroke-current fill-none text-white transition-transform duration-300 ${isAboutOpen ? "rotate-180" : ""}`}
+                    strokeWidth="2.5"
+                  >
+                    <path d="M12 4v16m0 0l-6-6m6 6l6-6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+
+                {/* Inline/Layered list exactly like image */}
+                <AnimatePresence>
+                  {isAboutOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
+                      className="overflow-hidden flex flex-col pt-2"
+                    >
+                      {["Brand", "Website", "Leads"].map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => {
+                            handleChange("about", option);
+                            setIsAboutOpen(false);
+                          }}
+                          className={`w-full text-left py-3 text-xl md:text-2xl lg:text-3xl font-bold transition-colors cursor-pointer ${
+                            form.about === option
+                              ? "text-white"
+                              : "text-neutral-500 hover:text-white"
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
 
               <div className="pt-4 md:col-span-2">
                 <button
@@ -849,7 +1113,8 @@ function ContactHomeSection({ setCursorMode }: { setCursorMode: (mode: CursorMod
 function BusinessHomeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(0);
+  const [isFlowPaused, setIsFlowPaused] = useState(false);
+  const [isSectionInView, setIsSectionInView] = useState(false);
   const activeArea = businessAreas[activeIndex];
 
   useEffect(() => {
@@ -858,25 +1123,25 @@ function BusinessHomeSection() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting || visibleCount > 0) return;
-
-        businessAreas.forEach((_, index) => {
-          window.setTimeout(() => {
-            setVisibleCount((count) => Math.max(count, index + 1));
-          }, 160 * index);
-        });
-
-        observer.disconnect();
+        setIsSectionInView(entry.isIntersecting);
       },
-      {
-        threshold: 0.35,
-      }
+      { threshold: 0.45 }
     );
 
     observer.observe(section);
 
     return () => observer.disconnect();
-  }, [visibleCount]);
+  }, []);
+
+  useEffect(() => {
+    if (!isSectionInView || isFlowPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % businessAreas.length);
+    }, 4200);
+
+    return () => window.clearInterval(timer);
+  }, [isFlowPaused, isSectionInView]);
 
   const goToPrevious = () => {
     setActiveIndex((current) => (current === 0 ? businessAreas.length - 1 : current - 1));
@@ -904,16 +1169,35 @@ function BusinessHomeSection() {
             Business Areas
           </motion.p>
 
-          <div className="space-y-2">
+          <motion.div
+            className="space-y-2 overflow-hidden"
+            onMouseEnter={() => setIsFlowPaused(true)}
+            onMouseLeave={() => setIsFlowPaused(false)}
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: {
+                  staggerChildren: 0.08,
+                },
+              },
+            }}
+          >
             {businessAreas.map((area, index) => (
               <motion.button
                 key={area.title}
                 type="button"
-                initial={{ opacity: 0, x: -18 }}
-                animate={index < visibleCount ? { opacity: 1, x: 0 } : { opacity: 0, x: -18 }}
-                transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
-                onClick={() => setActiveIndex(index)}
-                className={`group flex w-full items-center justify-between rounded-md border px-4 py-3 text-left transition-all duration-300 ${
+                variants={{
+                  hidden: { opacity: 0, x: -44 },
+                  visible: { opacity: 1, x: 0 },
+                }}
+                transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+                onClick={() => {
+                  setIsFlowPaused(true);
+                  setActiveIndex(index);
+                }}
+                className={`group flex min-h-[52px] w-full items-center justify-between rounded-md border px-4 py-3 text-left transition-all duration-300 ${
                   activeIndex === index
                     ? "border-white/25 bg-white text-black"
                     : "border-white/[0.07] bg-white/[0.03] text-neutral-400 hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
@@ -923,7 +1207,7 @@ function BusinessHomeSection() {
                 <span className="text-[10px] font-black opacity-50">{String(index + 1).padStart(2, "0")}</span>
               </motion.button>
             ))}
-          </div>
+          </motion.div>
         </aside>
 
         <section className="relative min-h-[560px] overflow-hidden rounded-lg border border-white/[0.08] bg-[#151515] shadow-2xl shadow-black/60">
@@ -937,7 +1221,7 @@ function BusinessHomeSection() {
               className="absolute inset-0"
             >
               <img
-                src={activeArea.image}
+                src={activeArea.prompt ? `https://image.pollinations.ai/prompt/${encodeURIComponent(activeArea.prompt)}?width=1200&height=800&nologo=true` : activeArea.image}
                 alt={activeArea.title}
                 className="h-full w-full object-cover opacity-65"
               />
