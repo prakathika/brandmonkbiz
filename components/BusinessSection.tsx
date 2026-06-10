@@ -1,12 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface Vertical {
   id: string;
@@ -24,111 +20,74 @@ interface Category {
 
 const categories: Category[] = [
   {
-    id: "education-learning",
-    name: "Education & Learning",
+    id: "education",
+    name: "Education",
     verticals: [
       {
         id: "brandmonk-academy",
-        name: "Brandmonk Academy",
+        name: "01 · Brandmonk Academy",
         description:
-          "A sanctuary of mastery where curious minds are shaped into skilled artisans of the digital age. With the patience of a teacher and the precision of a craftsman, we guide seekers through Digital Marketing, UI/UX Design, and Video Editing — not merely to earn a living, but to discover their true creative potential.",
+          "India's first agency-integrated digital marketing institute. Students here don't study marketing — they practice it. On real brands, real campaigns, and real outcomes. Because the Indian job market doesn't need more graduates. It needs people who can do the work from Day 1.",
         gradient: "from-amber-950/80 via-orange-950/60 to-neutral-950",
         imageSrc: "/images/BMA.png",
       },
       {
         id: "digital-learners-hub",
-        name: "Digital Learners Hub",
+        name: "02 · Digital Learners Hub",
         description:
-          "Knowledge is the eternal flame. At Digital Learners Hub, we believe every learner is a pilgrim on a journey of self-discovery. We offer career-ready skills not as mere credentials, but as tools for transformation — helping seekers grow from where they are to who they are meant to become.",
+          "Great learning shouldn't require you to think in someone else's language. Digital Learners Hub offers skill-based courses in multiple Indian languages — making practical, employment-ready education accessible to every ambitious learner across Tier 2 and Tier 3 India.",
         gradient: "from-teal-950/80 via-emerald-950/60 to-neutral-950",
         imageSrc: "/images/DLH.png",
       },
       {
         id: "gradeze",
-        name: "Gradeze",
+        name: "03 · Gradezze",
         description:
-          "Choosing one's path requires both introspection and guidance. Gradeze exists as a wise counselor in the journey of education — helping students find the right course, secure their place, access scholarships, and prepare for a future built on purpose rather than pressure.",
+          "College selection is one of the most consequential decisions a young Indian will make — and most make it with incomplete information and zero guidance. Gradezze changes that. Expert counselors, transparent career pathway data, and a process that puts the student's future first.",
         gradient: "from-violet-950/80 via-purple-950/60 to-neutral-950",
         imageSrc: "/images/gradeze.png",
       },
     ],
   },
   {
-    id: "consulting-strategy",
-    name: "Consulting & Strategy",
+    id: "hospitality-fnb",
+    name: "Hospitality & F&B",
     verticals: [
       {
-        id: "brandmonk-consulting",
-        name: "Brandmonk Consulting",
-        description:
-          "True growth begins with clarity. We enter the marketplace as mindful strategists, illuminating the path for businesses through SEO, social presence, paid reach, and brand storytelling. With a monk's focus and a warrior's execution, we help enterprises find their voice and amplify it across the digital landscape.",
-        gradient: "from-blue-950/80 via-slate-900/60 to-neutral-950",
-        imageSrc: "/images/consult.png",
-      },
-      {
         id: "restaurant-consulting",
-        name: "Restaurant Consulting",
+        name: "04 · Restaurant Consulting",
         description:
-          "Like a master preparing a temple feast, we understand that a restaurant is more than a place to eat — it is an experience of nourishment, memory, and connection. From the first blueprint to the final plating, we guide restaurateurs with ancient wisdom and modern precision to build spaces that feed both body and soul.",
+          "Opening a restaurant is a hundred decisions before the first guest walks in. We manage all of them — vendor sourcing, SOP development, staff recruitment, interior and kitchen design, menu engineering, branding, and launch marketing. We build restaurants that open strong and stay profitable.",
         gradient: "from-rose-950/80 via-red-950/60 to-neutral-950",
         imageSrc: "/images/RESTAURANT CONSULT.png",
       },
     ],
   },
   {
-    id: "food-trade",
-    name: "Food & Trade",
+    id: "real-estate",
+    name: "Real Estate & Interiors",
     verticals: [
       {
-        id: "vision-traders",
-        name: "Vision Traders",
+        id: "zika-design",
+        name: "05 · Zika Design",
         description:
-          "Behind every great creation lies the science of ingredients and the art of vision. Vision Traders is the alchemist's workshop — supplying the foundational knowledge of pizza craft, packaging, and recipes to those who dare to build food enterprises. We trade not just goods, but the wisdom of culinary mastery.",
-        gradient: "from-yellow-950/80 via-amber-900/60 to-neutral-950",
-        imageSrc: "/images/VT.png",
-      },
-    ],
-  },
-  {
-    id: "lifestyle-spaces",
-    name: "Lifestyle & Spaces",
-    verticals: [
-      {
-        id: "zikadesigns",
-        name: "ZikaDesigns",
-        description:
-          "A space is a reflection of the mind that inhabits it. Zika Designs crafts interiors not merely to impress, but to inspire — creating living environments that nurture creativity, restore balance, and honor the unique spirit of those who dwell within. We design spaces where life breathes easier.",
+          "Five years. 100+ projects. One obsession: interiors that carry the personality, comfort, and taste of the people who live in them. Zika Design creates custom residential and commercial spaces across South India — bedrooms, modular kitchens, false ceilings, and full-home projects — always considered, never generic.",
         gradient: "from-pink-950/80 via-rose-900/60 to-neutral-950",
         imageSrc: "/images/ZIKA designs.png",
       },
-      {
-        id: "zutail",
-        name: "Zutail",
-        description:
-          "Compassion is the highest form of knowledge. At Zutail, we approach pet grooming with the gentleness of a guardian and the skill of a healer. Every dog and cat that enters our care receives not just a service, but a moment of peace, safety, and loving attention.",
-        gradient: "from-cyan-950/80 via-sky-950/60 to-neutral-950",
-        imageSrc: "/images/ZUTAIL.png",
-      },
-      {
-        id: "real-estate-india",
-        name: "Real Estate India",
-        description:
-          "A home is the foundation of a life well-lived. Real Estate India approaches property not as transactions, but as the art of matching people with spaces where their dreams can take root. With patience, integrity, and deep market wisdom, we guide every seeker to the place they are meant to call their own.",
-        gradient: "from-green-950/80 via-emerald-900/60 to-neutral-950",
-        imageSrc: "/images/REAL ESTATE.png",
-      },
     ],
   },
   {
-    id: "media-production",
-    name: "Media & Production",
+    id: "global-trading",
+    name: "Global Trading",
     verticals: [
       {
-        id: "mps",
-        name: "MPS",
+        id: "brandmonk-consulting",
+        name: "06 · Brandmonk Consulting",
         description:
-          "The spoken word carries power. MPS is a sacred space for creators — a fully equipped podcast and video studio where ideas are captured with clarity and purpose. Whether you are beginning your journey or refining your craft, our studio exists to amplify your message and honor your voice.",
-        gradient: "from-zinc-800/80 via-stone-900/60 to-neutral-950",
+          "Born in Bengaluru in 2017 from a decade of operational experience, Brandmonk Consulting brings ground-level expertise to the food and beverage industry. Menu engineering, kitchen design, vendor supply chain, staff training — we don't just advise. We build systems that keep restaurants profitable long after the launch excitement fades.",
+        gradient: "from-blue-950/80 via-slate-900/60 to-neutral-950",
+        imageSrc: "/images/consult.png",
       },
     ],
   },
@@ -143,32 +102,6 @@ export default function BusinessSection() {
 
   const activeCategory = categories.find((c) => c.id === activeCategoryId) || categories[0];
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const content = contentRef.current;
-    if (!section || !content) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        content,
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 75%",
-            end: "top 30%",
-            scrub: 1,
-          },
-        }
-      );
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       ref={sectionRef}
@@ -182,9 +115,21 @@ export default function BusinessSection() {
         {/* Left Column: Category menu */}
         <div className="lg:col-span-4 xl:col-span-4 space-y-8 flex flex-col justify-center sticky top-24">
           <div>
-            <h2 className="font-sans font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-tight text-white">
-              Business Areas
-            </h2>
+            <div>
+              <p className="mb-4 text-[10px] font-black uppercase tracking-[0.36em] text-neutral-500">
+                Our Ventures
+              </p>
+              <h2 className="font-sans font-black text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-tight text-white">
+                Seven businesses.
+                <br />
+                Each one built to lead.
+                <br />
+                Not follow.
+              </h2>
+              <p className="mt-4 text-sm font-semibold leading-relaxed text-neutral-400 max-w-sm">
+                Every venture inside BrandMonk Group was born from a real gap in a real market — and built with the same standard: category leadership or nothing.
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col gap-2.5 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 scrollbar-none flex-row lg:flex-col">

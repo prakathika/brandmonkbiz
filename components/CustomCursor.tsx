@@ -1,95 +1,92 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
 
-export type CursorMode = "dot" | "view" | "chat" | "hidden";
+const TRAIL_COUNT = 4;
+const TRAIL_LERPS = [0.45, 0.28, 0.18, 0.12, 0.06];
+const TRAIL_OPACITIES = [1, 0.5, 0.32, 0.18, 0.08];
+const TRAIL_SIZES = [14, 10, 8, 6, 4];
+const GLITCH_RADIUS = 8;
 
-interface CustomCursorProps {
-  mode?: CursorMode;
-}
+export default function CustomCursor() {
+  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
+  const [visible, setVisible] = useState(false);
+  const trailRefs = useRef(
+    Array.from({ length: TRAIL_COUNT + 1 }, () => ({ x: -100, y: -100 }))
+  );
+  const glitchRefs = useRef(
+    Array.from({ length: TRAIL_COUNT + 1 }, () => ({ x: 0, y: 0 }))
+  );
+  const targetGlitchRefs = useRef(
+    Array.from({ length: TRAIL_COUNT + 1 }, () => ({ x: 0, y: 0 }))
+  );
+  const [, tick] = useState(0);
 
-export default function CustomCursor({ mode = "dot" }: CustomCursorProps) {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [dotPos, setDotPos] = useState({ x: 0, y: 0 });
-  const [ringPos, setRingPos] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [isInputHovered, setIsInputHovered] = useState(false);
-
-  // Track raw mouse position
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const onMove = (e: MouseEvent) => {
       setMousePos({ x: e.clientX, y: e.clientY });
+      if (!visible) setVisible(true);
     };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+    const onLeave = () => setVisible(false);
+    const onEnter = () => setVisible(true);
 
-  // Dot: fast lerp (snappy)
-  useEffect(() => {
-    let rId: number;
-    const tick = () => {
-      setDotPos((prev) => {
-        const dx = mousePos.x - prev.x;
-        const dy = mousePos.y - prev.y;
-        return {
-          x: prev.x + dx * 0.2,
-          y: prev.y + dy * 0.2,
-        };
-      });
-      rId = requestAnimationFrame(tick);
-    };
-    rId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rId);
-  }, [mousePos]);
+    window.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("mouseenter", onEnter);
 
-  // Ring: slow lerp (trailing follower effect)
-  useEffect(() => {
-    let rId: number;
-    const tick = () => {
-      setRingPos((prev) => {
-        const dx = mousePos.x - prev.x;
-        const dy = mousePos.y - prev.y;
-        return {
-          x: prev.x + dx * 0.08,
-          y: prev.y + dy * 0.08,
-        };
-      });
-      rId = requestAnimationFrame(tick);
-    };
-    rId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rId);
-  }, [mousePos]);
-
-  // Detect interactive / input hover
-  useEffect(() => {
-    const over = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("a, button, [role='button'], .cursor-pointer")) setIsHovered(true);
-      if (t.closest("input, select, textarea")) setIsInputHovered(true);
-    };
-    const out = (e: MouseEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("a, button, [role='button'], .cursor-pointer")) setIsHovered(false);
-      if (t.closest("input, select, textarea")) setIsInputHovered(false);
-    };
-    window.addEventListener("mouseover", over);
-    window.addEventListener("mouseout", out);
     return () => {
-      window.removeEventListener("mouseover", over);
-      window.removeEventListener("mouseout", out);
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mouseenter", onEnter);
     };
+  }, [visible]);
+
+  useEffect(() => {
+    let raf: number;
+    const loop = () => {
+      const trail = trailRefs.current;
+      const glitch = glitchRefs.current;
+      const targetGlitch = targetGlitchRefs.current;
+      const target = { x: mousePos.x, y: mousePos.y };
+
+      trail[0].x += (target.x - trail[0].x) * TRAIL_LERPS[0];
+      trail[0].y += (target.y - trail[0].y) * TRAIL_LERPS[0];
+
+      for (let i = 1; i <= TRAIL_COUNT; i++) {
+        trail[i].x += (trail[i - 1].x - trail[i].x) * TRAIL_LERPS[i];
+        trail[i].y += (trail[i - 1].y - trail[i].y) * TRAIL_LERPS[i];
+
+        glitch[i].x += (targetGlitch[i].x - glitch[i].x) * 0.08;
+        glitch[i].y += (targetGlitch[i].y - glitch[i].y) * 0.08;
+      }
+
+      tick((t) => t + 1);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [mousePos]);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const tg = targetGlitchRefs.current;
+      for (let i = 1; i <= TRAIL_COUNT; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * GLITCH_RADIUS;
+        tg[i].x = Math.cos(angle) * dist;
+        tg[i].y = Math.sin(angle) * dist;
+      }
+    }, 180);
+    return () => clearInterval(interval);
   }, []);
 
-  if (mode === "hidden") return null;
-
-  const isViewPill = mode === "view" && !isInputHovered;
-  const isChatPill = mode === "chat" && !isInputHovered;
+  const trail = trailRefs.current;
+  const glitch = glitchRefs.current;
 
   return (
     <>
       <style>{`
-        body, button, a, [role='button'], .cursor-pointer {
+        body, button, a, [role='button'], .cursor-pointer, label {
           cursor: none !important;
         }
         input, select, textarea {
@@ -97,123 +94,30 @@ export default function CustomCursor({ mode = "dot" }: CustomCursorProps) {
         }
       `}</style>
 
-      {/* Trailing Ring (follower) */}
-      {!isViewPill && !isChatPill && !isInputHovered && (
-        <motion.div
-          style={{
-            position: "fixed",
-            left: ringPos.x,
-            top: ringPos.y,
-            pointerEvents: "none",
-            zIndex: 99998,
-          }}
-          animate={{
-            width: isHovered ? 48 : 36,
-            height: isHovered ? 48 : 36,
-            x: isHovered ? -24 : -18,
-            y: isHovered ? -24 : -18,
-            opacity: isInputHovered ? 0 : isHovered ? 0.9 : 0.7,
-            scale: 1,
-          }}
-          transition={{ type: "spring", stiffness: 120, damping: 18, mass: 0.5 }}
-          className="fixed rounded-full border border-white/60 mix-blend-difference"
-        />
-      )}
-
-      {/* Inner Dot */}
-      {!isViewPill && !isChatPill && !isInputHovered && (
-        <motion.div
-          style={{
-            position: "fixed",
-            left: dotPos.x,
-            top: dotPos.y,
-            pointerEvents: "none",
-            zIndex: 99999,
-          }}
-          animate={{
-            width: isHovered ? 10 : 8,
-            height: isHovered ? 10 : 8,
-            x: isHovered ? -5 : -4,
-            y: isHovered ? -5 : -4,
-            opacity: 1,
-            scale: 1,
-          }}
-          transition={{ type: "spring", stiffness: 500, damping: 25, mass: 0.2 }}
-          className="fixed rounded-full bg-white mix-blend-difference"
-        />
-      )}
-
-      {/* Input hide state */}
-      {isInputHovered && (
-        <motion.div
-          style={{
-            position: "fixed",
-            left: dotPos.x,
-            top: dotPos.y,
-            pointerEvents: "none",
-            zIndex: 99999,
-          }}
-          animate={{ width: 8, height: 8, x: -4, y: -4, opacity: 0, scale: 0 }}
-          transition={{ type: "spring", stiffness: 500, damping: 25, mass: 0.2 }}
-          className="fixed rounded-full bg-white"
-        />
-      )}
-
-      {/* VIEW Pill (gallery only) */}
-      <AnimatePresence>
-        {isViewPill && (
-          <motion.div
-            key="view-pill"
+      {Array.from({ length: TRAIL_COUNT + 1 }).map((_, i) => {
+        const left = i === 0 ? trail[i].x : trail[i].x + glitch[i].x;
+        const top = i === 0 ? trail[i].y : trail[i].y + glitch[i].y;
+        return (
+          <div
+            key={i}
             style={{
               position: "fixed",
-              left: dotPos.x,
-              top: dotPos.y,
+              left,
+              top,
+              width: TRAIL_SIZES[i],
+              height: TRAIL_SIZES[i],
+              transform: "translate(-50%, -50%)",
+              borderRadius: "50%",
+              backgroundColor: "white",
+              opacity: visible ? TRAIL_OPACITIES[i] : 0,
               pointerEvents: "none",
-              zIndex: 99999,
+              zIndex: 99999 - i,
+              mixBlendMode: "difference",
+              transition: "opacity 0.15s ease",
             }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ type: "spring", stiffness: 400, damping: 25, mass: 0.2 }}
-            className="fixed flex items-center justify-center bg-white text-black rounded-[20px] shadow-2xl"
-          >
-            <span className="text-[10px] font-black tracking-widest uppercase flex items-center gap-1 whitespace-nowrap px-3">
-              VIEW
-              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none" strokeWidth="3">
-                <path d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* CHAT Pill (footer CTA only) */}
-      <AnimatePresence>
-        {isChatPill && (
-          <motion.div
-            key="chat-pill"
-            style={{
-              position: "fixed",
-              left: dotPos.x,
-              top: dotPos.y,
-              pointerEvents: "none",
-              zIndex: 99999,
-            }}
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ type: "spring", stiffness: 400, damping: 25, mass: 0.2 }}
-            className="fixed flex items-center justify-center bg-white text-black rounded-[22px] shadow-2xl"
-          >
-            <span className="text-[11px] font-black tracking-widest uppercase flex items-center gap-1.5 whitespace-nowrap px-3">
-              LET'S CHAT
-              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none" strokeWidth="3">
-                <path d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          />
+        );
+      })}
     </>
   );
 }

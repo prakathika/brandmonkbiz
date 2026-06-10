@@ -1,50 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
 export default function FinalCtaSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const text = textRef.current;
-    if (!section || !text) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        text,
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 70%",
-            end: "top 30%",
-            scrub: 1,
-          },
-        }
-      );
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       className="relative min-h-screen w-full bg-[#0d0d0d] overflow-hidden flex items-center justify-center border-t border-white/[0.05]"
     >
       {/* Subtle radial glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,168,0,0.06)_0%,rgba(0,0,0,0)_70%)] pointer-events-none" />
 
-      <div ref={textRef} className="relative z-10 text-center px-6">
+      <div className="relative z-10 text-center px-6">
         <h2 className="font-sans font-black text-4xl sm:text-6xl md:text-7xl lg:text-[6rem] leading-[1.05] tracking-tight text-white mb-8">
           Let&apos;s Build our
           <br />

@@ -12,40 +12,49 @@ const principles = ["Wisdom", "Discipline", "Purpose"];
 const journeyItems = [
   {
     year: "2010",
-    title: "Hospitality beginnings",
-    text: "BrandMonk began with a vision to build sustainable Indian brands, starting in hospitality by creating food concepts shaped for local tastes.",
+    title: "The Hunger to Build",
+    text: "It started with a gap no one else wanted to fix. India's pizza market was owned entirely by international brands — and Indian consumers were paying foreign prices for food that didn't feel like home. BrandMonk entered the kitchen, ran hundreds of trials, failed repeatedly, and eventually built something that worked. Something Indian. Something that turned a luxury into a daily staple. That stubbornness — to build what doesn't yet exist — became our founding DNA.",
   },
   {
-    year: "Digital era",
-    title: "Marketing and education",
-    text: "The group expanded into digital marketing, helping brands grow while training aspiring marketers through practical programs.",
+    year: "Digital Decade",
+    title: "Marketing with Meaning",
+    text: "As India went digital, BrandMonk went with it — but differently. We didn't just offer marketing services. We built Brandmonk Academy: India's first agency-based digital marketing institute. Because we believed the next generation of Indian marketers shouldn't just learn theory. They should learn by doing — on real brands, real budgets, real stakes.",
   },
   {
-    year: "100+",
-    title: "Design and real estate clients",
-    text: "BrandMonk entered real estate and interior design, serving residential and commercial clients across South India.",
+    year: "Design Era",
+    title: "100+ Projects, Zero Compromises",
+    text: "We entered interior design because we kept seeing the same problem: beautiful spaces that felt like nobody's home. Zika Design was our answer. Custom. Considered. Built around the personality of the people who live in the space — not the trends on Pinterest.",
+  },
+  {
+    year: "Pet Revolution",
+    title: "Love as a Business Model",
+    text: "Our founder's love for animals became South India's most trusted pet care brand. Zutail was built on one belief: every pet family deserves access to quality care — not just in metro cities, but everywhere. 85,000+ families later, with five branches and two more in the pipeline, the love is clearly mutual.",
   },
   {
     year: "2023",
-    title: "Tech marketing growth",
-    text: "The group launched automated marketing solutions and learning platforms to keep businesses and learners ahead of digital trends.",
+    title: "The Technology Chapter",
+    text: "The most ambitious chapter yet. Automated marketing solutions. AI-powered learning platforms. Tools that give every Indian business owner access to strategies that once only the biggest companies could afford. BrandMonk's technology push is simple: make excellence accessible.",
   },
 ];
 
 const cultureItems = [
-  "We believe people grow best when their unique potential is valued.",
-  "We create space for continued learning, development, and high performance.",
-  "We welcome differences because stronger teams are built through different perspectives.",
-  "We care for our people, our communities, and the planet we work within.",
+  { title: "Potential First", text: "We don't judge people on where they have been. We invest in where they are going. Every team member at BrandMonk is given the space, the tools, and the trust to become the best version of their professional self." },
+  { title: "Growth is the Standard", text: "The world changes fast. We change faster. Continuous learning is not a perk at BrandMonk — it is an expectation. We want every person on this team to be sharper, smarter, and more capable at the end of each year than they were at the beginning." },
+  { title: "Different is Stronger", text: "We have built teams across industries, cities, and backgrounds — and the best ideas have always come from the collision of different perspectives. We don't just welcome differences. We build with them." },
+  { title: "Care Without Limit", text: "For our people. For our clients. For our communities. For the planet. Care is not a value we display on a wall at BrandMonk — it is an operating principle that shows up in every decision, every interaction, and every brand we build." },
 ];
 
 export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsSectionProps) {
   const drawerScrollRef = useRef<HTMLDivElement>(null);
   const signatureRef = useRef<HTMLDivElement>(null);
   const [signatureVisible, setSignatureVisible] = useState(false);
+  const [signatureKey, setSignatureKey] = useState(0);
 
   useEffect(() => {
-    if (!isDrawerOpen) return;
+    if (!isDrawerOpen) {
+      setSignatureVisible(false);
+      return;
+    }
 
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -56,7 +65,7 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
   }, [isDrawerOpen]);
 
   useEffect(() => {
-    if (!isDrawerOpen || signatureVisible) return;
+    if (!isDrawerOpen) return;
 
     const signature = signatureRef.current;
     const scrollRoot = drawerScrollRef.current;
@@ -64,21 +73,23 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setSignatureVisible(true);
-          observer.disconnect();
-        }
+        setSignatureVisible((prev) => {
+          if (!prev && entry.isIntersecting) {
+            setSignatureKey((k) => k + 1);
+          }
+          return entry.isIntersecting;
+        });
       },
       {
         root: scrollRoot,
-        threshold: 0.45,
+        threshold: 0,
       }
     );
 
     observer.observe(signature);
 
     return () => observer.disconnect();
-  }, [isDrawerOpen, signatureVisible]);
+  }, [isDrawerOpen]);
 
   return (
     <>
@@ -119,99 +130,110 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
             </button>
 
             <div className="mt-10 space-y-12 pb-16">
-              <span className="block text-xs font-bold uppercase tracking-[0.3em] text-neutral-500">
-                About BrandMonk
-              </span>
               <section className="space-y-5">
-                <h2 id="about-drawer-title" className="font-sans text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl">
-                  Building purposeful brands that last.
-                </h2>
-                <p className="text-sm font-medium leading-relaxed md:text-base">
-                  BrandMonk Group is a diversified organization delivering services across hospitality, digital marketing, automation, product innovation, design, education, pet care, and technology.
+                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
+                  A Philosophy Turned Into An Ecosystem
                 </p>
-                <p className="text-sm font-medium leading-relaxed md:text-base">
-                  What began as a small initiative with six passionate people has grown into a group of companies led by Arunkumar, with digital entrepreneurship, customer experience, and scalable Indian brands at the core of its work.
+                <p className="text-sm font-medium leading-relaxed">
+                  BrandMonk began with a simple observation: the strongest businesses are built on timeless principles, not temporary trends.
                 </p>
-              </section>
-
-              <section className="rounded-lg border border-black/10 bg-neutral-50 p-5">
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-neutral-500">
-                  Brand Philosophy
+                <p className="text-sm font-medium leading-relaxed">
+                  What started as an entrepreneurial journey evolved into a growing ecosystem of businesses, platforms, and initiatives dedicated to helping people and organizations realize their potential.
                 </p>
-                <p className="mt-4 text-sm font-medium leading-relaxed md:text-base">
-                  The name BrandMonk comes from a deep inclination toward brand building and Buddhist philosophy. Monks represent wisdom, discipline, and purpose. That same spirit guides the group: to make every brand and business meaningful, useful, and future-ready.
+                <p className="text-sm font-medium leading-relaxed">
+                  Over the years, we have worked across industries, built multiple ventures, mentored entrepreneurs, and empowered thousands of learners. Through every stage of growth, one principle has remained unchanged:
                 </p>
-                <div className="mt-5 grid grid-cols-3 gap-2">
-                  {principles.map((item) => (
-                    <div key={item} className="rounded-md border border-black/10 bg-white px-3 py-3 text-center text-[11px] font-black uppercase tracking-[0.14em]">
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </section>
-
-              <section className="space-y-5">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-neutral-500">
-                    Our Journey
-                  </p>
-                  <h3 className="mt-3 font-sans text-2xl font-black leading-tight tracking-tight">
-                    From hospitality roots to a multi-industry brand group.
-                  </h3>
-                </div>
-                <div className="space-y-3">
-                  {journeyItems.map((item) => (
-                    <article key={`${item.year}-${item.title}`} className="grid gap-3 border-t border-black/10 pt-4 sm:grid-cols-[90px_1fr]">
-                      <span className="text-sm font-black text-[#F5A800]">{item.year}</span>
-                      <div>
-                        <h4 className="text-sm font-black uppercase tracking-[0.12em]">{item.title}</h4>
-                        <p className="mt-2 text-sm font-medium leading-relaxed text-neutral-700">{item.text}</p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
-
-              <section className="rounded-lg bg-black p-5 text-white">
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-neutral-400">
-                  News
-                </p>
-                <h3 className="mt-4 font-sans text-2xl font-black leading-tight tracking-tight">
-                  Zutail opens its 5th branch in Madurai.
-                </h3>
-                <p className="mt-4 text-sm font-medium leading-relaxed text-neutral-300 md:text-base">
-                  On 14 November 2024, Zutail celebrated the grand opening of its 5th branch in Madurai with chief guest Madurai Muthu. The milestone reflects the brand&apos;s mission to bring quality care, products, and services to more pet families, with two new franchises already in the pipeline.
+                <p className="text-sm font-black leading-relaxed">
+                  Value creation comes first. Everything else follows.
                 </p>
               </section>
 
               <section className="space-y-5">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-neutral-500">
-                    Workplace and Culture
-                  </p>
-                  <h3 className="mt-3 font-sans text-2xl font-black leading-tight tracking-tight">
-                    A culture built around people, growth, and excellence.
-                  </h3>
-                </div>
-                <ul className="space-y-3 text-sm font-medium leading-relaxed md:text-base">
-                  {cultureItems.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="mt-1 text-[#F5A800]">-</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
+                  Our Thinking
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  The modern world moves fast.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Technology changes.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Markets evolve.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Consumer behavior shifts.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Yet the fundamentals of success remain remarkably consistent.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  People trust businesses that solve meaningful problems.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Teams follow leaders with clarity.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Growth comes from disciplined execution.
+                </p>
+                <p className="text-sm font-medium leading-relaxed">
+                  Impact comes from purpose.
+                </p>
+                <p className="text-sm font-black leading-relaxed">
+                  These beliefs shape every decision we make and every business we build.
+                </p>
               </section>
 
-              <p className="text-sm font-bold leading-relaxed md:text-base">
-                At BrandMonk, we are committed to creating a lasting impact in every connection we make.
-              </p>
+              <section className="space-y-5">
+                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
+                  Our Mission
+                </p>
+                <p className="text-sm font-black leading-relaxed">
+                  To build enduring brands, scalable businesses, and future-ready leaders who create meaningful impact in the world.
+                </p>
+              </section>
+
+              <section className="space-y-5">
+                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
+                  Our Vision
+                </p>
+                <p className="text-sm font-black leading-relaxed">
+                  To become a globally respected ecosystem of businesses known for innovation, integrity, and long-term value creation.
+                </p>
+              </section>
+
+              <section className="space-y-5">
+                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
+                  Our Values
+                </p>
+                <div className="space-y-5">
+                  <div>
+                    <h4 className="text-base font-black uppercase tracking-[0.12em] text-neutral-900">Wisdom</h4>
+                    <p className="text-sm font-medium leading-relaxed text-neutral-700">
+                      The ability to see opportunities where others see obstacles.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-base font-black uppercase tracking-[0.12em] text-neutral-900">Discipline</h4>
+                    <p className="text-sm font-medium leading-relaxed text-neutral-700">
+                      The consistency to execute long after motivation fades.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-base font-black uppercase tracking-[0.12em] text-neutral-900">Purpose</h4>
+                    <p className="text-sm font-medium leading-relaxed text-neutral-700">
+                      The commitment to create impact beyond profit.
+                    </p>
+                  </div>
+                </div>
+              </section>
 
               <div ref={signatureRef} className="mt-20 border-t border-black/10 pt-10">
-                <p className="text-xs font-bold uppercase tracking-[0.28em] text-neutral-500">
-                  Signed by
+                <p className="text-base font-black uppercase tracking-[0.28em] text-neutral-500">
+                  Signature
                 </p>
                 <div
+                  key={signatureKey}
                   className={`mt-5 w-full max-w-[520px] ${signatureVisible ? "is-signature-written" : ""}`}
                   aria-label="Arunkumar signature"
                 >
@@ -234,7 +256,7 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
                       y="130"
                       className="signature-word"
                     >
-                      Arunkumar Visweswaran
+                      Arunkumar Brandmonk
                     </text>
                   </svg>
                 </div>
@@ -273,24 +295,16 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
           transform-box: fill-box;
           transform-origin: left center;
           transform: scaleX(0);
+          will-change: transform;
         }
 
         .is-signature-written .signature-reveal-name {
-          animation: reveal-signature-word 2.65s cubic-bezier(0.32, 0.02, 0.12, 1) forwards;
+          animation: reveal-signature-word 1.2s cubic-bezier(0.32, 0.72, 0, 1) forwards;
         }
 
         @keyframes reveal-signature-word {
           0% {
             transform: scaleX(0);
-          }
-          22% {
-            transform: scaleX(0.18);
-          }
-          48% {
-            transform: scaleX(0.46);
-          }
-          72% {
-            transform: scaleX(0.73);
           }
           100% {
             transform: scaleX(1);

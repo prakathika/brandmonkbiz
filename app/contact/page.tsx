@@ -53,7 +53,7 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-[#0d0d0d] text-white font-sans">
-      <CustomCursor mode="chat" />
+      <CustomCursor />
       {/* Hide default cursor — custom cursor handled by page logic if needed */}
       <style>{`
         body { cursor: auto; }
@@ -72,24 +72,39 @@ export default function ContactPage() {
         </button>
       </div>
 
+      {/* HERO BANNER */}
+      <section className="w-full bg-[#0d0d0d] flex items-center justify-center px-6 md:px-10 lg:px-16 py-24 md:py-32 lg:py-40">
+        <h1 className="text-center font-sans font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] tracking-tight text-white">
+          Let&apos;s{" "}
+          <FutureCyclingWord
+            color="#ffffff"
+            words={["design", "build", "create", "innovate", "transform"]}
+          />
+          <br />
+          new futures together.
+        </h1>
+      </section>
+
       {/* SECTION 1: FORM */}
       <section className="w-full px-6 md:px-10 lg:px-16 pt-28 pb-20 md:pt-36 md:pb-28">
         <div className="max-w-7xl mx-auto">
           {/* Headline + description row */}
           <div className="flex flex-col gap-6 md:gap-8 mb-16 md:mb-24">
             <h1 className="font-sans font-black text-4xl sm:text-6xl md:text-7xl lg:text-[80px] xl:text-[96px] leading-[1.1] tracking-tight">
-              Dive in deep with
+              You have the vision.
               <br />
-              stories. <span className="text-neutral-500">[insights / news / brags / shenanigans / ideas].</span>
+              We have everything
+              <br />
+              it takes to execute it.
             </h1>
             <p className="text-xl md:text-2xl text-neutral-400 leading-relaxed max-w-3xl">
-              No fluff, no gatekeeping. Just the real-world strategy, technology, and design thinking we use to propel brands forward.
+              Whether you are starting a restaurant, scaling a brand, designing a space, training a team, or finding the right college — BrandMonk has built something for exactly that challenge. Tell us what you are working on. We will show you what&apos;s possible.
             </p>
             <a
               href="#contact-form"
               className="inline-flex w-fit items-center text-sm font-black uppercase tracking-[0.18em] text-white transition-colors hover:text-neutral-300"
             >
-              Let&apos;s work together &rarr; &rarr;
+              Let&apos;s Build Together &rarr; &rarr;
             </a>
           </div>
 
@@ -112,20 +127,28 @@ export default function ContactPage() {
                 <p className="text-base text-neutral-400">We&apos;ll get back to you as soon as possible.</p>
               </motion.div>
             ) : (
-              <motion.form
-                id="contact-form"
-                key="form"
-                onSubmit={handleSubmit}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 md:gap-y-10"
-              >
+              <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-12 lg:gap-16">
+                {/* Left: Heading */}
+                <div className="flex flex-col justify-start pt-2">
+                  <h2 className="font-sans font-black text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-tight text-white">
+                    Connect
+                  </h2>
+                </div>
+
+                {/* Right: Form */}
+                <motion.form
+                  id="contact-form"
+                  key="form"
+                  onSubmit={handleSubmit}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 md:gap-y-10"
+                >
                 <div className="relative">
                   <input
                     type="text"
-                    required
-                    placeholder="First name*"
+                    placeholder="First name"
                     aria-label="First name"
                     value={form.firstName}
                     onChange={(e) => handleChange("firstName", e.target.value)}
@@ -136,8 +159,7 @@ export default function ContactPage() {
                 <div className="relative">
                   <input
                     type="text"
-                    required
-                    placeholder="Last name*"
+                    placeholder="Last name"
                     aria-label="Last name"
                     value={form.lastName}
                     onChange={(e) => handleChange("lastName", e.target.value)}
@@ -148,8 +170,7 @@ export default function ContactPage() {
                 <div className="relative">
                   <input
                     type="text"
-                    required
-                    placeholder="Company*"
+                    placeholder="Company"
                     aria-label="Company"
                     value={form.company}
                     onChange={(e) => handleChange("company", e.target.value)}
@@ -182,8 +203,7 @@ export default function ContactPage() {
                 <div className="relative">
                   <input
                     type="email"
-                    required
-                    placeholder="Email*"
+                    placeholder="Email"
                     aria-label="Email"
                     value={form.email}
                     onChange={(e) => handleChange("email", e.target.value)}
@@ -194,8 +214,7 @@ export default function ContactPage() {
                 <div className="relative">
                   <input
                     type="text"
-                    required
-                    placeholder="Pincode*"
+                    placeholder="Pincode"
                     aria-label="Pincode"
                     value={form.pincode}
                     onChange={(e) => handleChange("pincode", e.target.value)}
@@ -211,22 +230,28 @@ export default function ContactPage() {
                     className={`${inputClass} appearance-none cursor-pointer pr-8 ${!form.about ? 'text-neutral-500 font-bold' : ''}`}
                   >
                     <option value="" disabled className="bg-[#0d0d0d] text-neutral-500 font-bold">
-                      I&apos;d like to chat about
+                      What would you like to build with us?
                     </option>
-                    <option value="Brand Identity" className="bg-[#0d0d0d] text-white font-medium">
-                      Brand Identity
+                    <option value="Restaurant Consulting" className="bg-[#0d0d0d] text-white font-medium">
+                      Restaurant Consulting
                     </option>
-                    <option value="Digital Experience" className="bg-[#0d0d0d] text-white font-medium">
-                      Digital Experience
+                    <option value="Digital Marketing Training" className="bg-[#0d0d0d] text-white font-medium">
+                      Digital Marketing Training
                     </option>
-                    <option value="Marketing Strategy" className="bg-[#0d0d0d] text-white font-medium">
-                      Marketing Strategy
+                    <option value="Interior Design" className="bg-[#0d0d0d] text-white font-medium">
+                      Interior Design
                     </option>
-                    <option value="Web Development" className="bg-[#0d0d0d] text-white font-medium">
-                      Web Development
+                    <option value="Pet Care Inquiry" className="bg-[#0d0d0d] text-white font-medium">
+                      Pet Care Inquiry
                     </option>
-                    <option value="Other" className="bg-[#0d0d0d] text-white font-medium">
-                      Other
+                    <option value="Partnership" className="bg-[#0d0d0d] text-white font-medium">
+                      Partnership
+                    </option>
+                    <option value="General Enquiry" className="bg-[#0d0d0d] text-white font-medium">
+                      General Enquiry
+                    </option>
+                    <option value="Something Else" className="bg-[#0d0d0d] text-white font-medium">
+                      Something Else
                     </option>
                   </select>
                   <div className="absolute right-0 bottom-6 pointer-events-none text-neutral-500">
@@ -257,6 +282,7 @@ export default function ContactPage() {
                   </button>
                 </div>
               </motion.form>
+            </div>
             )}
           </AnimatePresence>
         </div>
@@ -269,27 +295,23 @@ export default function ContactPage() {
       <section className="w-full px-6 md:px-10 lg:px-16 py-20 md:py-28">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-            {/* Left: Headline */}
-            <h2 className="font-sans font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight">
-              Get in touch{" "}
-              <span className="text-white">with our team</span>
-            </h2>
-
-            {/* Right: Contact details */}
+            {/* Left: Contact details */}
             <div className="flex flex-col justify-end space-y-6 text-lg md:text-xl text-neutral-300">
               <p className="leading-relaxed">
-                3rd Floor, Door, 24,
+                BrandMonk Group
                 <br />
-                E Venkatasamy Rd, R.S. Puram,
+                3rd Floor, Door No. 24, E. Venkatasamy Road
                 <br />
-                Coimbatore, Tamil Nadu 641002
+                R.S. Puram, Coimbatore — 641002
+                <br />
+                Tamil Nadu, India
               </p>
               <p>
                 <a href="mailto:hello@brandmonk.in" className="hover:text-white transition-colors">
                   hello@brandmonk.in
                 </a>
               </p>
-              <p>+91 XXXXX XXXXX</p>
+              <p>Mon–Sat · 9:00 AM – 6:00 PM IST</p>
             </div>
           </div>
         </div>
@@ -299,7 +321,7 @@ export default function ContactPage() {
       <footer className="w-full px-6 md:px-10 lg:px-16 pb-8 pt-4 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <span className="text-xs tracking-widest uppercase text-neutral-500 font-semibold">
-            &copy; {new Date().getFullYear()} Brandmonk Agency. All rights reserved.
+            &copy; 2026 BrandMonk Group. All rights reserved. Proudly Made in India.
           </span>
           <Link
             href="/"

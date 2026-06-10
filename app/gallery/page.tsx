@@ -7,39 +7,39 @@ import CustomCursor from "@/components/CustomCursor";
 import { motion } from "framer-motion";
 
 const galleryImages: ImageItem[] = [
-  { src: "/gallery/img  (1).webp", alt: "Brandmonk Identity 1" },
-  { src: "/gallery/img  (2).webp", alt: "Brandmonk Identity 2" },
-  { src: "/gallery/img  (3).webp", alt: "Brandmonk Identity 3" },
-  { src: "/gallery/img  (4).webp", alt: "Brandmonk Identity 4" },
-  { src: "/gallery/img  (5).webp", alt: "Brandmonk Identity 5" },
-  { src: "/gallery/img  (6).webp", alt: "Brandmonk Identity 6" },
-  { src: "/gallery/img  (7).webp", alt: "Brandmonk Identity 7" },
-  { src: "/gallery/img  (8).webp", alt: "Brandmonk Identity 8" },
-  { src: "/gallery/img  (9).webp", alt: "Brandmonk Identity 9" },
-  { src: "/gallery/img  (10).webp", alt: "Brandmonk Identity 10" },
-  { src: "/gallery/img  (11).webp", alt: "Brandmonk Identity 11" },
-  { src: "/gallery/img  (12).webp", alt: "Brandmonk Identity 12" },
-  { src: "/gallery/img  (13).webp", alt: "Brandmonk Identity 13" },
-  { src: "/gallery/img  (14).webp", alt: "Brandmonk Identity 14" },
-  { src: "/gallery/img  (15).webp", alt: "Brandmonk Identity 15" },
-  { src: "/gallery/img  (16).webp", alt: "Brandmonk Identity 16" },
-  { src: "/gallery/img  (17).webp", alt: "Brandmonk Identity 17" },
-  { src: "/gallery/img  (18).webp", alt: "Brandmonk Identity 18" },
-  { src: "/gallery/img  (19).webp", alt: "Brandmonk Identity 19" },
-  { src: "/gallery/img  (20).webp", alt: "Brandmonk Identity 20" },
-  { src: "/gallery/img  (21).webp", alt: "Brandmonk Identity 21" },
-  { src: "/gallery/img  (22).webp", alt: "Brandmonk Identity 22" },
-  { src: "/gallery/img  (23).webp", alt: "Brandmonk Identity 23" },
-  { src: "/gallery/img  (24).webp", alt: "Brandmonk Identity 24" },
-  { src: "/gallery/img  (25).webp", alt: "Brandmonk Identity 25" },
-  { src: "/gallery/img  (26).webp", alt: "Brandmonk Identity 26" },
-  { src: "/gallery/img  (27).webp", alt: "Brandmonk Identity 27" },
-  { src: "/gallery/img  (28).webp", alt: "Brandmonk Identity 28" },
-  { src: "/gallery/img  (29).webp", alt: "Brandmonk Identity 29" },
-  { src: "/gallery/img  (30).webp", alt: "Brandmonk Identity 30" },
-  { src: "/gallery/img  (31).webp", alt: "Brandmonk Identity 31" },
-  { src: "/gallery/img  (32).webp", alt: "Brandmonk Identity 32" },
-  { src: "/gallery/img  (33).webp", alt: "Brandmonk Identity 33" }
+  { src: "/gallery/img  (1).webp", alt: "Brandmonk Academy students in digital marketing training session, Coimbatore" },
+  { src: "/gallery/img  (2).webp", alt: "BrandMonk Group team at corporate event, Coimbatore" },
+  { src: "/gallery/img  (3).webp", alt: "Zutail professional pet grooming at customer doorstep, South India" },
+  { src: "/gallery/img  (4).webp", alt: "Brandmonk Academy graduation ceremony with digital marketing certificates" },
+  { src: "/gallery/img  (5).webp", alt: "Zika Design luxury interior bedroom project, Coimbatore" },
+  { src: "/gallery/img  (6).webp", alt: "BrandMonk hospitality consulting team at restaurant planning session" },
+  { src: "/gallery/img  (7).webp", alt: "Arunkumar Visweswaran, Founder of BrandMonk Group, Coimbatore" },
+  { src: "/gallery/img  (8).webp", alt: "Digital Learners Hub online education platform launch event" },
+  { src: "/gallery/img  (9).webp", alt: "Zutail pet care branch opening with team, Madurai" },
+  { src: "/gallery/img  (10).webp", alt: "Zika Design modular kitchen interior project, South India" },
+  { src: "/gallery/img  (11).webp", alt: "Brandmonk Academy classroom with AI marketing tools, Coimbatore" },
+  { src: "/gallery/img  (12).webp", alt: "Gradezze college admission guidance session with counselors" },
+  { src: "/gallery/img  (13).webp", alt: "BrandMonk Group office interior at R.S. Puram, Coimbatore" },
+  { src: "/gallery/img  (14).webp", alt: "Restaurant consulting kitchen design review with chefs" },
+  { src: "/gallery/img  (15).webp", alt: "Zutail happy pet customer after doorstep grooming service" },
+  { src: "/gallery/img  (16).webp", alt: "Brandmonk Academy student portfolio showcase event" },
+  { src: "/gallery/img  (17).webp", alt: "Zika Design full home interior project living room, Coimbatore" },
+  { src: "/gallery/img  (18).webp", alt: "BrandMonk Group team building workshop, Coimbatore" },
+  { src: "/gallery/img  (19).webp", alt: "Digital Learners Hub students in multilingual online class" },
+  { src: "/gallery/img  (20).webp", alt: "Brandmonk Consulting restaurant menu engineering session" },
+  { src: "/gallery/img  (21).webp", alt: "Zutail pet groomer with happy dog client, South India" },
+  { src: "/gallery/img  (22).webp", alt: "Gradezze students celebrating college admission success" },
+  { src: "/gallery/img  (23).webp", alt: "Zika Design false ceiling work in residential project" },
+  { src: "/gallery/img  (24).webp", alt: "Brandmonk Academy faculty conducting digital marketing workshop" },
+  { src: "/gallery/img  (25).webp", alt: "BrandMonk Group brand launch event, Coimbatore" },
+  { src: "/gallery/img  (26).webp", alt: "Restaurant consulting team at new restaurant opening" },
+  { src: "/gallery/img  (27).webp", alt: "Zutail pet care donation drive for rescue shelters" },
+  { src: "/gallery/img  (28).webp", alt: "Arunkumar Visweswaran speaking at business conference, Tamil Nadu" },
+  { src: "/gallery/img  (29).webp", alt: "Zika Design bedroom interior with custom furnishings" },
+  { src: "/gallery/img  (30).webp", alt: "Brandmonk Academy AI-integrated marketing lab, Coimbatore" },
+  { src: "/gallery/img  (31).webp", alt: "BrandMonk Group diverse team meeting at headquarters" },
+  { src: "/gallery/img  (32).webp", alt: "Digital Learners Hub certificate distribution ceremony" },
+  { src: "/gallery/img  (33).webp", alt: "BrandMonk Group culture and workplace celebration, Coimbatore" }
 ];
 
 export default function GalleryPage() {
@@ -48,7 +48,7 @@ export default function GalleryPage() {
   return (
     <div className="relative w-screen h-screen bg-black overflow-hidden font-sans text-white">
       {/* UNIFIED CUSTOM CURSOR */}
-      <CustomCursor mode={isEnlarged ? "dot" : "view"} />
+      <CustomCursor />
 
       {/* 3D DOME GALLERY WRAPPER */}
       <div className="absolute inset-0 w-full h-full z-0">
@@ -88,10 +88,10 @@ export default function GalleryPage() {
         {/* Title */}
         <div className="text-right">
           <h1 className="text-sm md:text-base font-black tracking-[0.3em] uppercase text-white">
-            Gallery
+            Moments That Made Us
           </h1>
           <p className="text-[10px] tracking-[0.2em] uppercase text-neutral-500 font-semibold mt-0.5">
-            Brandmonk Showcase
+            From branch openings to graduation days — the BrandMonk story, in pictures.
           </p>
         </div>
       </header>

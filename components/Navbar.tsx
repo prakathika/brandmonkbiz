@@ -2,14 +2,9 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import type { CursorMode } from "./CustomCursor";
-
 interface NavbarProps {
   theme: "dark" | "light";
   setTheme: (theme: "dark" | "light") => void;
-  setCursorMode: (mode: CursorMode) => void;
-  visibleSections: Record<string, boolean>;
-  galleryEnlarged: boolean;
 }
 
 const navLinks = [

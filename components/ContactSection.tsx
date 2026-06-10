@@ -3,9 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactSection() {
   const [showForm, setShowForm] = useState(false);
@@ -75,12 +72,12 @@ export default function ContactSection() {
             Get in Touch
           </span>
           <h2 className="font-sans font-black text-4xl sm:text-6xl md:text-7xl lg:text-[80px] leading-[1.05] tracking-tight text-white mb-6">
-            We&apos;re all about
+            You Have a Vision.
             <br />
-            <span className="text-white">connecting</span>
+            <span className="text-white">We Know How to Build It.</span>
           </h2>
           <p className="text-neutral-400 text-base md:text-lg max-w-2xl mx-auto">
-            Whether you&apos;re looking to shake up your industry or finally build the digital experience your brand deserves, we&apos;re ready to jump in with both feet.
+            Whether you are starting a restaurant, launching a brand, designing a space, or training a team — BrandMonk has built something for exactly that challenge. Tell us what you are working on. We will tell you how we can make it exceptional.
           </p>
         </div>
 
@@ -144,7 +141,7 @@ export default function ContactSection() {
                   <input
                     type="text"
                     required
-                    placeholder="First name*"
+                    placeholder="First name"
                     value={form.firstName}
                     onChange={(e) => handleChange("firstName", e.target.value)}
                     className={inputClass}
@@ -154,7 +151,7 @@ export default function ContactSection() {
                   <input
                     type="text"
                     required
-                    placeholder="Last name*"
+                    placeholder="Last name"
                     value={form.lastName}
                     onChange={(e) => handleChange("lastName", e.target.value)}
                     className={inputClass}
@@ -164,7 +161,7 @@ export default function ContactSection() {
                   <input
                     type="text"
                     required
-                    placeholder="Company*"
+                    placeholder="Company"
                     value={form.company}
                     onChange={(e) => handleChange("company", e.target.value)}
                     className={inputClass}
@@ -192,7 +189,7 @@ export default function ContactSection() {
                   <input
                     type="email"
                     required
-                    placeholder="Email*"
+                    placeholder="Email"
                     value={form.email}
                     onChange={(e) => handleChange("email", e.target.value)}
                     className={inputClass}
@@ -202,7 +199,7 @@ export default function ContactSection() {
                   <input
                     type="text"
                     required
-                    placeholder="Pincode*"
+                    placeholder="Pincode"
                     value={form.pincode}
                     onChange={(e) => handleChange("pincode", e.target.value)}
                     className={inputClass}
@@ -215,13 +212,15 @@ export default function ContactSection() {
                     className={`${inputClass} appearance-none cursor-pointer pr-8 ${!form.about ? "text-neutral-500" : ""}`}
                   >
                     <option value="" disabled className="bg-[#0d0d0d]">
-                      I&apos;d like to chat about
+                      What would you like to build with us?
                     </option>
-                    <option value="Brand Identity" className="bg-[#0d0d0d] text-white">Brand Identity</option>
-                    <option value="Digital Experience" className="bg-[#0d0d0d] text-white">Digital Experience</option>
-                    <option value="Marketing Strategy" className="bg-[#0d0d0d] text-white">Marketing Strategy</option>
-                    <option value="Web Development" className="bg-[#0d0d0d] text-white">Web Development</option>
-                    <option value="Other" className="bg-[#0d0d0d] text-white">Other</option>
+                    <option value="Restaurant Consulting" className="bg-[#0d0d0d] text-white">Restaurant Consulting</option>
+                    <option value="Digital Marketing Training" className="bg-[#0d0d0d] text-white">Digital Marketing Training</option>
+                    <option value="Interior Design" className="bg-[#0d0d0d] text-white">Interior Design</option>
+                    <option value="Pet Care Inquiry" className="bg-[#0d0d0d] text-white">Pet Care Inquiry</option>
+                    <option value="Partnership" className="bg-[#0d0d0d] text-white">Partnership</option>
+                    <option value="General Enquiry" className="bg-[#0d0d0d] text-white">General Enquiry</option>
+                    <option value="Something Else" className="bg-[#0d0d0d] text-white">Something Else</option>
                   </select>
                   <div className="absolute right-0 bottom-6 pointer-events-none text-neutral-500">
                     <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">

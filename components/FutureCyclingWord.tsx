@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const futureWords = [
+const defaultWords = [
   "create",
   "discover",
   "strategize",
@@ -16,7 +16,14 @@ const futureWords = [
 
 type WordState = "idle" | "exiting" | "entering";
 
-export default function FutureCyclingWord({ color = "currentColor" }: { color?: string }) {
+export default function FutureCyclingWord({
+  color = "currentColor",
+  words,
+}: {
+  color?: string;
+  words?: string[];
+}) {
+  const wordList = words && words.length > 0 ? words : defaultWords;
   const [index, setIndex] = useState(0);
   const [wordState, setWordState] = useState<WordState>("idle");
 
@@ -25,7 +32,7 @@ export default function FutureCyclingWord({ color = "currentColor" }: { color?: 
       setWordState("exiting");
 
       window.setTimeout(() => {
-        setIndex((current) => (current + 1) % futureWords.length);
+        setIndex((current) => (current + 1) % wordList.length);
         setWordState("entering");
 
         window.requestAnimationFrame(() => {
@@ -36,7 +43,7 @@ export default function FutureCyclingWord({ color = "currentColor" }: { color?: 
 
     const interval = window.setInterval(swapWord, 2000);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [wordList.length]);
 
   const transform =
     wordState === "exiting"
@@ -58,7 +65,7 @@ export default function FutureCyclingWord({ color = "currentColor" }: { color?: 
           transform,
         }}
       >
-        {futureWords[index]}
+        {wordList[index]}
       </span>
     </span>
   );
