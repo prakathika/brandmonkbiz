@@ -318,7 +318,7 @@ const businessCategories: BusinessCategory[] = [
   {
     id: "hospitality-fnb",
     name: "Hospitality & F&B",
-    image: "https://content3.jdmagicbox.com/comp/coimbatore/k6/0422px422.x422.211227183034.e6k6/catalogue/brand-monk-academy-r-s-puram-coimbatore-digital-marketing-courses-v9heiodl11.jpg",
+    image: "/images/f-and-b.jpg",
     description:
       "End-to-end restaurant consulting and operational expertise for India's most challenging industry. From menu engineering to kitchen design and launch marketing.",
     brands: [
@@ -339,7 +339,7 @@ const businessCategories: BusinessCategory[] = [
   {
     id: "digital-innovation",
     name: "Digital Innovation",
-    image: "https://content3.jdmagicbox.com/comp/coimbatore/k6/0422px422.x422.211227183034.e6k6/catalogue/brand-monk-academy-r-s-puram-coimbatore-digital-marketing-courses-v9heiodl11.jpg",
+    image: "/images/pet-care.jpg",
     description:
       "Innovative digital-first ventures redefining service delivery across South India. Technology-driven solutions built for real-world impact.",
     brands: [
@@ -354,7 +354,7 @@ const businessCategories: BusinessCategory[] = [
   {
     id: "real-estate",
     name: "Real Estate & Interiors",
-    image: "https://content3.jdmagicbox.com/comp/coimbatore/k6/0422px422.x422.211227183034.e6k6/catalogue/brand-monk-academy-r-s-puram-coimbatore-digital-marketing-courses-v9heiodl11.jpg",
+    image: "/images/real-estate.jpg",
     description:
       "Premium residential and commercial interior design with custom, considered craftsmanship. Bedrooms, modular kitchens, false ceilings, and full-home projects.",
     brands: [
@@ -374,10 +374,22 @@ const businessCategories: BusinessCategory[] = [
       "Strategic international trading connecting global supply chains with integrity. Specialized in diverse market commodities and cross-border operations.",
     brands: [
       {
-        title: "VT",
+        title: "Bocs",
         image: "/images/VT.png",
         description:
-          "Connecting global supply chains with integrity and speed. Specialized in diverse market commodities and strategic international trading.",
+          "Bocs drives smart commodity trading with speed, transparency, and strategic market intelligence across borders.",
+      },
+      {
+        title: "Zomibi",
+        image: "/images/VT.png",
+        description:
+          "Zomibi connects buyers and sellers across international markets with reliable supply chain solutions and competitive pricing.",
+      },
+      {
+        title: "Creamy",
+        image: "/images/VT.png",
+        description:
+          "Creamy specializes in premium goods trading, delivering quality products and consistent value to global partners.",
       },
     ],
   },
@@ -567,35 +579,57 @@ function Homepage({ active }: HomepageProps) {
               initial={{ opacity: 0, y: 30 }}
               animate={active ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1], delay: 0.5 }}
-              className="mb-4 font-sans font-black text-2xl sm:text-3xl md:text-4xl lg:text-5xl tracking-tight text-white uppercase leading-[1.1]"
+              className="mb-5 font-sans font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-white uppercase leading-[1.05]"
             >
-              <span className="block whitespace-nowrap">The brands that own the future</span>
-              <span className="block whitespace-nowrap">are being built today.</span>
-              <span className="block whitespace-nowrap">Are you one of them?</span>
+              Building Businesses That Outlive Trends
             </motion.h1>
 
             {/* Subheadline */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={active ? { opacity: 1 } : {}}
-              transition={{ duration: 1, delay: 1 }}
-              className="mx-auto mb-8 max-w-lg text-sm sm:text-base font-semibold leading-relaxed text-white/70"
+              transition={{ duration: 1, delay: 0.8 }}
+              className="mx-auto mb-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-white/80"
             >
-              BrandMonk Group is where the top 1% of founders, marketers, entrepreneurs and students come to build brands that don&apos;t just compete, they dominate. Seven ventures. One philosophy. Zero shortcuts.
+              In a world obsessed with short-term growth, BrandMonk was built on a different belief: the most valuable businesses are those that endure.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={active ? { opacity: 1 } : {}}
+              transition={{ duration: 1, delay: 1 }}
+              className="mx-auto mb-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-white/80"
+            >
+              We are a business ecosystem that creates, scales, and supports ventures across education, consulting, technology, hospitality, design, and pet care. While our industries may differ, our philosophy remains constant — build with clarity, execute with discipline, and create with purpose.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={active ? { opacity: 1 } : {}}
+              transition={{ duration: 1, delay: 1.2 }}
+              className="mx-auto mb-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-white/80"
+            >
+              For over a decade, we have transformed ideas into enterprises, opportunities into industries, and ambition into meaningful impact.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={active ? { opacity: 1 } : {}}
+              transition={{ duration: 1, delay: 1.4 }}
+              className="mx-auto mb-8 max-w-2xl text-sm sm:text-base font-black leading-relaxed text-white"
+            >
+              Because the goal is not simply to build businesses. The goal is to build legacies.
             </motion.p>
 
             {/* CTAs */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={active ? { opacity: 1 } : {}}
-              transition={{ duration: 0.8, delay: 1.4 }}
+              transition={{ duration: 0.8, delay: 1.6 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-3 pointer-events-auto"
             >
               <button
-                onClick={() => document.getElementById("contact-form-section")?.scrollIntoView({ behavior: "smooth" })}
+                onClick={() => document.getElementById("business")?.scrollIntoView({ behavior: "smooth" })}
                 className="group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-6 text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-white/90 hover:scale-105 cursor-pointer"
               >
-                I&apos;m Ready to Build
+                Explore Our Ventures
                 <svg
                   className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                   fill="none"
@@ -611,10 +645,10 @@ function Homepage({ active }: HomepageProps) {
                 </svg>
               </button>
               <button
-                onClick={() => setAboutDrawerOpen(true)}
+                onClick={() => document.getElementById("contact-form-section")?.scrollIntoView({ behavior: "smooth" })}
                 className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-white hover:text-black cursor-pointer"
               >
-                About Us
+                Work With Us
               </button>
             </motion.div>
           </div>
@@ -1127,39 +1161,78 @@ function BusinessHomeSection() {
           {/* Bottom-left Overlay Card */}
           <div className="absolute inset-0 z-10 flex items-end p-6 md:p-8">
             <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
-                className="max-w-[420px] rounded-2xl bg-white/[0.06] p-6 backdrop-blur-xl md:p-8"
-              >
-                <h3 className="font-sans text-2xl font-light leading-snug tracking-tight text-white sm:text-3xl">
-                  {activeCategory.name}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-200 md:text-[15px]">
-                  {activeCategory.description}
-                </p>
-                {activeCategory.brands.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {activeCategory.brands.map((b) => (
-                      <span
-                        key={b.title}
-                        className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white"
-                      >
-                        {b.title}
-                      </span>
-                    ))}
+              {activeCategory.brands.length > 1 ? (
+                <motion.div
+                  key={`${activeCategory.id}-${activeBrandIndex}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+                  className="max-w-[420px] rounded-2xl bg-white/[0.06] p-6 backdrop-blur-xl md:p-8"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+                      {activeCategory.name}
+                    </span>
+                    <span className="text-[10px] font-bold text-neutral-400">
+                      {activeBrandIndex + 1} / {activeCategory.brands.length}
+                    </span>
                   </div>
-                )}
-                <button className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-black transition-transform hover:scale-105">
-                  MORE
-                  <svg viewBox="0 0 24 24" className="h-3 w-3 fill-none stroke-current" strokeWidth="2.5">
-                    <path d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </button>
-              </motion.div>
+                  <div className="flex items-center gap-4 mb-4">
+                    <img
+                      src={activeBrand.image}
+                      alt={activeBrand.title}
+                      className="h-16 w-auto object-contain"
+                    />
+                  </div>
+                  <h3 className="font-sans text-2xl font-light leading-snug tracking-tight text-white sm:text-3xl">
+                    {activeBrand.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-200 md:text-[15px]">
+                    {activeBrand.description}
+                  </p>
+                  <button className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-black transition-transform hover:scale-105">
+                    MORE
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 fill-none stroke-current" strokeWidth="2.5">
+                      <path d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={activeCategory.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+                  className="max-w-[420px] rounded-2xl bg-white/[0.06] p-6 backdrop-blur-xl md:p-8"
+                >
+                  <h3 className="font-sans text-2xl font-light leading-snug tracking-tight text-white sm:text-3xl">
+                    {activeCategory.name}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-200 md:text-[15px]">
+                    {activeCategory.description}
+                  </p>
+                  {activeCategory.brands.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {activeCategory.brands.map((b) => (
+                        <span
+                          key={b.title}
+                          className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white"
+                        >
+                          {b.title}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <button className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-black transition-transform hover:scale-105">
+                    MORE
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 fill-none stroke-current" strokeWidth="2.5">
+                      <path d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </motion.div>
+              )}
             </AnimatePresence>
           </div>
 
@@ -1167,8 +1240,14 @@ function BusinessHomeSection() {
           <div className="absolute bottom-6 right-6 z-10 flex items-center gap-2 md:bottom-8 md:right-8">
             <button
               type="button"
-              aria-label="Previous category"
-              onClick={goToPrevious}
+              aria-label="Previous"
+              onClick={() => {
+                if (activeCategory.brands.length > 1) {
+                  goToPreviousBrand();
+                } else {
+                  goToPrevious();
+                }
+              }}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
             >
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2.5">
@@ -1177,8 +1256,14 @@ function BusinessHomeSection() {
             </button>
             <button
               type="button"
-              aria-label="Next category"
-              onClick={goToNext}
+              aria-label="Next"
+              onClick={() => {
+                if (activeCategory.brands.length > 1) {
+                  goToNextBrand();
+                } else {
+                  goToNext();
+                }
+              }}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
             >
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2.5">

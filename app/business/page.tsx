@@ -110,11 +110,18 @@ const categories: Category[] = [
 
 export default function BusinessPage() {
   const [activeCategoryId, setActiveCategoryId] = useState(categories[0].id);
+  const [educationPanelOpen, setEducationPanelOpen] = useState(false);
 
   const activeCategory = categories.find((c) => c.id === activeCategoryId) || categories[0];
+  const educationCategory = categories.find((c) => c.id === "education")!;
 
   const handleCategoryChange = (id: string) => {
     setActiveCategoryId(id);
+    if (id === "education") {
+      setEducationPanelOpen(true);
+    } else {
+      setEducationPanelOpen(false);
+    }
   };
 
   return (
@@ -200,7 +207,7 @@ export default function BusinessPage() {
                   {activeCategory.name}
                 </h2>
 
-                {activeCategory.verticals.length > 0 ? (
+                {activeCategory.id !== "education" && activeCategory.verticals.length > 0 ? (
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {activeCategory.verticals.map((v) => (
                       <motion.div
@@ -236,18 +243,100 @@ export default function BusinessPage() {
                       </motion.div>
                     ))}
                   </div>
-                ) : (
+                ) : activeCategory.id !== "education" ? (
                   <div className="flex min-h-[480px] items-center rounded-lg border border-white/[0.08] bg-[#151515] p-10">
                     <p className="max-w-xl text-lg font-medium leading-relaxed text-neutral-300">
                       {activeCategory.description}
                     </p>
                   </div>
-                )}
+                ) : null}
               </motion.div>
             </AnimatePresence>
           </section>
         </div>
       </section>
+
+      {/* Education Slide-in Panel */}
+      <AnimatePresence>
+        {educationPanelOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+              onClick={() => setEducationPanelOpen(false)}
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+              className="fixed right-0 top-0 z-50 h-full w-full max-w-md border-l border-white/[0.08] bg-[#0f0f0f] px-8 pb-10 pt-28 shadow-2xl"
+            >
+              <div className="mb-8 flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-[0.28em] text-neutral-500">
+                  Education
+                </h3>
+                <button
+                  onClick={() => setEducationPanelOpen(false)}
+                  className="rounded-full border border-white/10 p-2 text-neutral-400 transition-colors hover:border-white/30 hover:text-white"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {educationCategory.verticals.map((v, i) => (
+                  <motion.div
+                    key={v.title}
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.35,
+                      delay: 0.1 + i * 0.1,
+                      ease: [0.32, 0.72, 0, 1],
+                    }}
+                    className="group cursor-pointer rounded-lg border border-white/[0.08] bg-[#151515] p-5 transition-colors hover:border-white/20 hover:bg-[#1a1a1a]"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-white/[0.03]">
+                        <img
+                          src={v.image}
+                          alt={v.title}
+                          className="h-8 w-auto object-contain"
+                        />
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500">
+                          {v.eyebrow}
+                        </p>
+                        <h4 className="mt-0.5 text-sm font-black uppercase tracking-tight text-white">
+                          {v.title}
+                        </h4>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
