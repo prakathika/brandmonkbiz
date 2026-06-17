@@ -581,7 +581,7 @@ function Homepage({ active }: HomepageProps) {
               transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1], delay: 0.5 }}
               className="mb-5 font-sans font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-white uppercase leading-[1.05]"
             >
-              Building Businesses That Outlive Trends
+              Build. Scale. Endure.
             </motion.h1>
 
             {/* Subheadline */}
@@ -591,7 +591,7 @@ function Homepage({ active }: HomepageProps) {
               transition={{ duration: 1, delay: 0.8 }}
               className="mx-auto mb-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-white/80"
             >
-              In a world obsessed with short-term growth, BrandMonk was built on a different belief: the most valuable businesses are those that endure.
+              A business-building company designing and scaling ventures across industries.
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
@@ -599,23 +599,15 @@ function Homepage({ active }: HomepageProps) {
               transition={{ duration: 1, delay: 1 }}
               className="mx-auto mb-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-white/80"
             >
-              We are a business ecosystem that creates, scales, and supports ventures across education, consulting, technology, hospitality, design, and pet care. While our industries may differ, our philosophy remains constant — build with clarity, execute with discipline, and create with purpose.
+              We build enduring businesses, develop operators, and engineer long-term systems of growth.
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
               animate={active ? { opacity: 1 } : {}}
               transition={{ duration: 1, delay: 1.2 }}
-              className="mx-auto mb-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-white/80"
-            >
-              For over a decade, we have transformed ideas into enterprises, opportunities into industries, and ambition into meaningful impact.
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={active ? { opacity: 1 } : {}}
-              transition={{ duration: 1, delay: 1.4 }}
               className="mx-auto mb-8 max-w-2xl text-sm sm:text-base font-black leading-relaxed text-white"
             >
-              Because the goal is not simply to build businesses. The goal is to build legacies.
+              Where Wisdom leads. Discipline builds. Purpose endures.
             </motion.p>
 
             {/* CTAs */}
