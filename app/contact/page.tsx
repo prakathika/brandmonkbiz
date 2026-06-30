@@ -47,7 +47,7 @@ export default function ContactPage() {
   };
 
   const inputClass =
-    "w-full bg-transparent border-b border-white/20 focus:border-white/60 text-white text-xl md:text-2xl lg:text-3xl py-4 outline-none transition-colors placeholder:text-neutral-500 placeholder:font-bold placeholder:tracking-tight font-medium";
+    "w-full bg-transparent border-b border-white/20 focus:border-white/60 text-white text-2xl md:text-3xl lg:text-4xl py-6 outline-none transition-colors placeholder:text-neutral-500 placeholder:font-bold placeholder:tracking-tight font-medium";
 
   const labelClass = "text-xl md:text-2xl lg:text-3xl text-neutral-400 font-bold tracking-tight";
 
@@ -254,7 +254,7 @@ export default function ContactPage() {
                       Something Else
                     </option>
                   </select>
-                  <div className="absolute right-0 bottom-6 pointer-events-none text-neutral-500">
+                  <div className="absolute right-0 bottom-8 pointer-events-none text-neutral-500">
                     <svg viewBox="0 0 20 20" fill="currentColor" className="w-5 h-5">
                       <path
                         fillRule="evenodd"
@@ -311,7 +311,7 @@ export default function ContactPage() {
                   hello@brandmonk.in
                 </a>
               </p>
-              <p>Mon–Sat · 9:00 AM – 6:00 PM IST</p>
+              <p>Mon–Sat · 9:00 AM – 6:30 PM IST</p>
             </div>
           </div>
         </div>
@@ -321,7 +321,7 @@ export default function ContactPage() {
       <footer className="w-full px-6 md:px-10 lg:px-16 pb-8 pt-4 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <span className="text-xs tracking-widest uppercase text-neutral-500 font-semibold">
-            &copy; 2026 BrandMonk Group. All rights reserved. Proudly Made in India.
+            &copy; 2026 BrandMonk Group. All rights reserved. Made in India.
           </span>
           <Link
             href="/"

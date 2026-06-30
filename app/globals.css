@@ -8,8 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: ui-monospace, monospace;
 }
 
 html {
@@ -19,23 +19,17 @@ html {
 body {
   background: #000000;
   color: #ffffff;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-manrope), var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/* Scroll Snapping Utilities */
+/* Scroll Snapping Utilities (snap removed for smooth Lenis scrolling) */
 .snap-container {
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-  height: 100vh;
-  height: 100dvh;
-  overflow-y: auto;
   overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
   
   /* Hide scrollbars for full-screen slide deck aesthetic */
   -ms-overflow-style: none;  /* IE and Edge */
@@ -47,13 +41,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .snap-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   height: 100vh;
   height: 100dvh;
   width: 100%;
   position: relative;
-  overflow: hidden; /* Ensure components inside don't spill out and break snapping */
+  overflow: hidden; /* Ensure components inside don't spill out */
 }
 
 /* Generic scrollbar hider */

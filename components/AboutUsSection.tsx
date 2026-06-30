@@ -7,61 +7,25 @@ interface AboutUsSectionProps {
   onDrawerClose: () => void;
 }
 
-const principles = ["Wisdom", "Discipline", "Purpose"];
-
-const journeyItems = [
-  {
-    year: "2010",
-    title: "The Hunger to Build",
-    text: "It started with a gap no one else wanted to fix. India's pizza market was owned entirely by international brands — and Indian consumers were paying foreign prices for food that didn't feel like home. BrandMonk entered the kitchen, ran hundreds of trials, failed repeatedly, and eventually built something that worked. Something Indian. Something that turned a luxury into a daily staple. That stubbornness — to build what doesn't yet exist — became our founding DNA.",
-  },
-  {
-    year: "Digital Decade",
-    title: "Marketing with Meaning",
-    text: "As India went digital, BrandMonk went with it — but differently. We didn't just offer marketing services. We built Brandmonk Academy: India's first agency-based digital marketing institute. Because we believed the next generation of Indian marketers shouldn't just learn theory. They should learn by doing — on real brands, real budgets, real stakes.",
-  },
-  {
-    year: "Design Era",
-    title: "100+ Projects, Zero Compromises",
-    text: "We entered interior design because we kept seeing the same problem: beautiful spaces that felt like nobody's home. Zika Design was our answer. Custom. Considered. Built around the personality of the people who live in the space — not the trends on Pinterest.",
-  },
-  {
-    year: "Pet Revolution",
-    title: "Love as a Business Model",
-    text: "Our founder's love for animals became South India's most trusted pet care brand. Zutail was built on one belief: every pet family deserves access to quality care — not just in metro cities, but everywhere. 85,000+ families later, with five branches and two more in the pipeline, the love is clearly mutual.",
-  },
-  {
-    year: "2023",
-    title: "The Technology Chapter",
-    text: "The most ambitious chapter yet. Automated marketing solutions. AI-powered learning platforms. Tools that give every Indian business owner access to strategies that once only the biggest companies could afford. BrandMonk's technology push is simple: make excellence accessible.",
-  },
-];
-
-const cultureItems = [
-  { title: "Potential First", text: "We don't judge people on where they have been. We invest in where they are going. Every team member at BrandMonk is given the space, the tools, and the trust to become the best version of their professional self." },
-  { title: "Growth is the Standard", text: "The world changes fast. We change faster. Continuous learning is not a perk at BrandMonk — it is an expectation. We want every person on this team to be sharper, smarter, and more capable at the end of each year than they were at the beginning." },
-  { title: "Different is Stronger", text: "We have built teams across industries, cities, and backgrounds — and the best ideas have always come from the collision of different perspectives. We don't just welcome differences. We build with them." },
-  { title: "Care Without Limit", text: "For our people. For our clients. For our communities. For the planet. Care is not a value we display on a wall at BrandMonk — it is an operating principle that shows up in every decision, every interaction, and every brand we build." },
-];
-
 export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsSectionProps) {
   const drawerScrollRef = useRef<HTMLDivElement>(null);
   const signatureRef = useRef<HTMLDivElement>(null);
   const [signatureVisible, setSignatureVisible] = useState(false);
   const [signatureKey, setSignatureKey] = useState(0);
+  const wasVisibleRef = useRef(false);
 
   useEffect(() => {
     if (!isDrawerOpen) {
       setSignatureVisible(false);
+      wasVisibleRef.current = false;
       return;
     }
 
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
+    // Reset scroll to top whenever the drawer opens
+    const scrollRoot = drawerScrollRef.current;
+    if (scrollRoot) {
+      scrollRoot.scrollTop = 0;
+    }
   }, [isDrawerOpen]);
 
   useEffect(() => {
@@ -73,16 +37,15 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setSignatureVisible((prev) => {
-          if (!prev && entry.isIntersecting) {
-            setSignatureKey((k) => k + 1);
-          }
-          return entry.isIntersecting;
-        });
+        if (entry.isIntersecting && !wasVisibleRef.current) {
+          wasVisibleRef.current = true;
+          setSignatureKey((k) => k + 1);
+          setSignatureVisible(true);
+        }
       },
       {
         root: scrollRoot,
-        threshold: 0,
+        threshold: 0.1,
       }
     );
 
@@ -110,15 +73,13 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
           role="dialog"
           aria-modal="true"
           aria-labelledby="about-drawer-title"
-          className={`fixed right-0 bottom-0 md:top-0 h-[85vh] md:h-screen w-full md:w-1/2 overflow-hidden bg-white text-black shadow-2xl transition-transform duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${
-            isDrawerOpen ? "translate-y-0 md:translate-x-0" : "translate-y-full md:translate-x-full md:translate-y-0"
+          className={`fixed right-0 top-0 h-screen w-full sm:w-1/2 overflow-hidden bg-white text-black shadow-2xl transition-transform duration-[450ms] ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            isDrawerOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           <div
             ref={drawerScrollRef}
-            className="about-drawer-content relative h-full overflow-y-auto overscroll-contain px-6 py-6 md:px-12 md:py-10"
-            onWheel={(e) => e.stopPropagation()}
-            onTouchMove={(e) => e.stopPropagation()}
+            className="about-drawer-content relative h-full overflow-y-auto overscroll-contain px-8 py-8 md:px-20 md:py-14"
           >
             <button
               type="button"
@@ -129,112 +90,145 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
               ×
             </button>
 
-            <div className="mt-10 space-y-12 pb-16">
-              <section className="space-y-5">
-                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
-                  A Philosophy Turned Into An Ecosystem
+            <div className="pb-16">
+              {/* Header */}
+              <section className="mb-10">
+                <p className="mb-3 text-xs font-black uppercase tracking-[0.25em] text-neutral-400">
+                  About BrandMonk Group
                 </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  BrandMonk began with a simple observation: the strongest businesses are built on timeless principles, not temporary trends.
+                <h2 className="text-3xl font-black uppercase leading-[1.05] tracking-tight text-[#1a1a2e]">
+                  Why BrandMonk? Purpose Beyond Profit
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                  BrandMonk Group is a Coimbatore-based ecosystem of purposeful companies united by one mission: <span className="font-bold text-[#1a1a2e]">Create Value. Build Trust. Leave a Legacy.</span>
                 </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  What started as an entrepreneurial journey evolved into a growing ecosystem of businesses, platforms, and initiatives dedicated to helping people and organizations realize their potential.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Over the years, we have worked across industries, built multiple ventures, mentored entrepreneurs, and empowered thousands of learners. Through every stage of growth, one principle has remained unchanged:
-                </p>
-                <p className="text-sm font-black leading-relaxed">
-                  Value creation comes first. Everything else follows.
+                <p className="mt-3 text-base leading-relaxed text-neutral-600">
+                  Founded by Arunkumar Visweswaran eight years ago, BrandMonk began as a personal commitment to ethical branding and resilient entrepreneurship. What started in hospitality has grown into a multi-vertical platform spanning education, consulting, F&amp;B, trading, real estate, design, technology, and pet care.
                 </p>
               </section>
 
-              <section className="space-y-5">
-                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
-                  Our Thinking
+              {/* Our Journey So Far */}
+              <section className="mb-10">
+                <h3 className="mb-4 text-xl font-black uppercase tracking-tight text-[#1a1a2e]">
+                  Our Journey So Far
+                </h3>
+                <p className="text-base leading-relaxed text-neutral-600">
+                  Early experiences in F&amp;B, including the launch and scaling of BOCS Pizza with international insights, brought rapid growth followed by hard lessons — notably the 2019 trademark challenges. These setbacks forged stronger systems and deeper customer focus. From this foundation emerged BrandMonk Academy (agency-integrated digital skills training with live projects), Creamy Crush (joyful neighborhood snacks and desserts), specialized Restaurant Consulting, and Vision Traders and Real Estate India.
                 </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  The modern world moves fast.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Technology changes.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Markets evolve.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Consumer behavior shifts.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Yet the fundamentals of success remain remarkably consistent.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  People trust businesses that solve meaningful problems.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Teams follow leaders with clarity.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Growth comes from disciplined execution.
-                </p>
-                <p className="text-sm font-medium leading-relaxed">
-                  Impact comes from purpose.
-                </p>
-                <p className="text-sm font-black leading-relaxed">
-                  These beliefs shape every decision we make and every business we build.
+                <p className="mt-3 text-base leading-relaxed text-neutral-600">
+                  Today we operate with headquarters in R.S. Puram, Coimbatore, and expanding presence across regions. The group has moved from startup survival to consistent, intentional growth through better talent, processes, and cross-vertical collaboration.
                 </p>
               </section>
 
-              <section className="space-y-5">
-                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
-                  Our Mission
+              {/* The Cog Wheel Model */}
+              <section className="mb-10">
+                <h3 className="mb-4 text-xl font-black uppercase tracking-tight text-[#1a1a2e]">
+                  The Cog Wheel Model &#9881;
+                </h3>
+                <p className="text-base leading-relaxed text-neutral-600">
+                  At the heart of our operations is the <span className="font-bold text-[#1a1a2e]">Cog Wheel Model</span> — our unique approach to building sustainable businesses. Like interlocking gears in a precise mechanism, each venture and team member contributes to the whole. No single part dominates; instead, clarity, discipline, and synergy drive collective momentum.
                 </p>
-                <p className="text-sm font-black leading-relaxed">
-                  To build enduring brands, scalable businesses, and future-ready leaders who create meaningful impact in the world.
-                </p>
-              </section>
 
-              <section className="space-y-5">
-                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
-                  Our Vision
+                <p className="mt-4 mb-3 text-xs font-black uppercase tracking-[0.25em] text-neutral-400">
+                  This Model Ensures
                 </p>
-                <p className="text-sm font-black leading-relaxed">
-                  To become a globally respected ecosystem of businesses known for innovation, integrity, and long-term value creation.
-                </p>
-              </section>
 
-              <section className="space-y-5">
-                <p className="text-base font-black uppercase tracking-[0.25em] text-neutral-500">
-                  Our Values
-                </p>
-                <div className="space-y-5">
+                <div className="space-y-4">
                   <div>
-                    <h4 className="text-base font-black uppercase tracking-[0.12em] text-neutral-900">Wisdom</h4>
-                    <p className="text-sm font-medium leading-relaxed text-neutral-700">
-                      The ability to see opportunities where others see obstacles.
+                    <h4 className="text-base font-black text-neutral-900">
+                      Interconnected Growth
+                    </h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Education feeds consulting expertise. Hospitality insights strengthen operations. Trading and real estate provide stability.
                     </p>
                   </div>
                   <div>
-                    <h4 className="text-base font-black uppercase tracking-[0.12em] text-neutral-900">Discipline</h4>
-                    <p className="text-sm font-medium leading-relaxed text-neutral-700">
-                      The consistency to execute long after motivation fades.
+                    <h4 className="text-base font-black text-neutral-900">
+                      Systems-First Execution
+                    </h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Rigorous processes turn ideas into scalable realities.
                     </p>
                   </div>
                   <div>
-                    <h4 className="text-base font-black uppercase tracking-[0.12em] text-neutral-900">Purpose</h4>
-                    <p className="text-sm font-medium leading-relaxed text-neutral-700">
-                      The commitment to create impact beyond profit.
+                    <h4 className="text-base font-black text-neutral-900">
+                      Team-Powered Progress
+                    </h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Every individual is a vital cog, aligned toward shared outcomes.
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-base leading-relaxed text-neutral-600">
+                  The result is resilient performance that compounds over time rather than chasing isolated wins.
+                </p>
+              </section>
+
+              {/* Core Values */}
+              <section className="mb-10">
+                <h3 className="mb-4 text-xl font-black uppercase tracking-tight text-[#1a1a2e]">
+                  Core Values
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="text-base font-black text-neutral-900">Clarity</h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Focus on timeless opportunities and real problems.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-base font-black text-neutral-900">Discipline</h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Consistent execution inspired by structured thinking.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-base font-black text-neutral-900">Integrity</h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Trust built through honest promises and delivery.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-base font-black text-neutral-900">Impact</h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Measurable value for students, customers, teams, and communities.
+                    </p>
+                  </div>
+                  <div>
+                    <h4 className="text-base font-black text-neutral-900">Legacy</h4>
+                    <p className="mt-1.5 text-base leading-relaxed text-neutral-600">
+                      Institutions designed to endure.
                     </p>
                   </div>
                 </div>
               </section>
 
-              <div ref={signatureRef} className="mt-20 border-t border-black/10 pt-10">
-                <p className="text-base font-black uppercase tracking-[0.28em] text-neutral-500">
+              {/* Closing */}
+              <section className="mb-10">
+                <p className="text-base leading-relaxed text-neutral-600">
+                  Guided by the monk philosophy of focused, patient mastery, we build brands and businesses with soul and substance.
+                </p>
+                <p className="mt-3 text-base leading-relaxed text-neutral-600">
+                  BrandMonk is more than a group of companies — it is a living system creating opportunities, delivering excellence, and shaping a better way of doing business in India.
+                </p>
+              </section>
+
+              {/* CTA */}
+              <section className="mb-10">
+                <p className="text-base font-bold text-[#1a1a2e]">
+                  Ready to create lasting value?
+                </p>
+              </section>
+
+              {/* Signature */}
+              <div ref={signatureRef} className="mt-8">
+                <p className="mb-3 text-xs font-black uppercase tracking-[0.28em] text-neutral-400">
                   Signature
                 </p>
                 <div
                   key={signatureKey}
-                  className={`mt-5 w-full max-w-[520px] ${signatureVisible ? "is-signature-written" : ""}`}
+                  className={`w-full max-w-[400px] transition-opacity duration-700 ${signatureVisible ? "opacity-100 is-signature-written" : "opacity-0"}`}
                   aria-label="Arunkumar signature"
                 >
                   <svg
@@ -247,7 +241,16 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
                     <title id="arunkumar-signature-title">Arunkumar handwritten signature</title>
                     <defs>
                       <clipPath id="arunkumar-signature-reveal">
-                        <rect className="signature-reveal signature-reveal-name" x="0" y="0" width="1000" height="220" />
+                        {[0, 1, 2, 3].map((i) => (
+                          <rect
+                            key={i}
+                            className={`signature-reveal signature-reveal-strip-${i}`}
+                            x={i * 250}
+                            y="0"
+                            width="400"
+                            height="220"
+                          />
+                        ))}
                       </clipPath>
                     </defs>
                     <text
@@ -261,11 +264,6 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
                   </svg>
                 </div>
               </div>
-            </div>
-
-            <div className="pointer-events-none sticky bottom-4 ml-auto flex w-8 flex-col items-center gap-1 rounded-full border border-black/10 bg-white/90 py-2 text-[10px] font-black text-black shadow-sm">
-              <span>^</span>
-              <span>v</span>
             </div>
           </div>
         </aside>
@@ -298,9 +296,11 @@ export default function AboutUsSection({ isDrawerOpen, onDrawerClose }: AboutUsS
           will-change: transform;
         }
 
-        .is-signature-written .signature-reveal-name {
-          animation: reveal-signature-word 1.2s cubic-bezier(0.32, 0.72, 0, 1) forwards;
-        }
+        /* 4 wide overlapping strips — slow smooth reveal for realistic handwriting */
+        .is-signature-written .signature-reveal-strip-0 { animation: reveal-signature-word 2.2s cubic-bezier(0.45, 0, 0.15, 1) 0.0s forwards; }
+        .is-signature-written .signature-reveal-strip-1 { animation: reveal-signature-word 2.2s cubic-bezier(0.45, 0, 0.15, 1) 0.45s forwards; }
+        .is-signature-written .signature-reveal-strip-2 { animation: reveal-signature-word 2.2s cubic-bezier(0.45, 0, 0.15, 1) 0.9s forwards; }
+        .is-signature-written .signature-reveal-strip-3 { animation: reveal-signature-word 2.2s cubic-bezier(0.45, 0, 0.15, 1) 1.35s forwards; }
 
         @keyframes reveal-signature-word {
           0% {

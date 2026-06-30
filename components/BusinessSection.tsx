@@ -3,13 +3,16 @@
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { StaticImageData } from "next/image";
+import gradezeLogo from "@/assets/logo/gradeze.png";
 
 interface Vertical {
   id: string;
   name: string;
   description: string;
   gradient: string;
-  imageSrc?: string;
+  imageSrc?: string | StaticImageData;
+  logoSrc?: StaticImageData;
 }
 
 interface Category {
@@ -17,6 +20,9 @@ interface Category {
   name: string;
   verticals: Vertical[];
 }
+
+const resolveSrc = (src?: string | StaticImageData): string | undefined =>
+  src ? (typeof src === "string" ? src : src.src) : undefined;
 
 const categories: Category[] = [
   {
@@ -43,9 +49,10 @@ const categories: Category[] = [
         id: "gradeze",
         name: "03 · Gradezze",
         description:
-          "College selection is one of the most consequential decisions a young Indian will make — and most make it with incomplete information and zero guidance. Gradezze changes that. Expert counselors, transparent career pathway data, and a process that puts the student's future first.",
+          "Reimagining education through innovative learning solutions that bridge the gap between knowledge and real-world success.",
         gradient: "from-violet-950/80 via-purple-950/60 to-neutral-950",
         imageSrc: "/images/gradeze.png",
+        logoSrc: gradezeLogo,
       },
     ],
   },
@@ -180,7 +187,7 @@ export default function BusinessSection() {
                     <div className={`absolute inset-0 bg-gradient-to-tr ${v.gradient}`} />
                     {v.imageSrc && (
                       <img
-                        src={v.imageSrc}
+                        src={resolveSrc(v.imageSrc)}
                         alt={v.name}
                         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
                           isImageLoaded[v.id] ? "opacity-40" : "opacity-0"
@@ -202,6 +209,15 @@ export default function BusinessSection() {
                     {/* Content */}
                     <div className="relative z-10 p-6 flex flex-col justify-between h-full flex-1">
                       <div className="space-y-3">
+                        {v.logoSrc && (
+                          <div className="mb-2 flex h-20 items-center justify-start rounded-lg bg-white/10 p-2">
+                            <img
+                              src={resolveSrc(v.logoSrc)}
+                              alt={v.name}
+                              className="h-full w-auto object-contain max-w-[200px]"
+                            />
+                          </div>
+                        )}
                         <h4 className="font-sans font-black text-lg md:text-xl text-white">
                           {v.name}
                         </h4>

@@ -427,16 +427,7 @@ export default function StaggeredMenu({
         })()}
       </div>
       <header className="staggered-menu-header" aria-label="Main navigation header">
-        <div className="sm-logo" aria-label="Logo">
-          <img
-            src={logoUrl || "/images/BMA.png"}
-            alt="Logo"
-            className="sm-logo-img"
-            draggable={false}
-            width={110}
-            height={24}
-          />
-        </div>
+        <div className="sm-logo" aria-label="Logo" />
         <button
           ref={toggleBtnRef}
           className="sm-toggle"

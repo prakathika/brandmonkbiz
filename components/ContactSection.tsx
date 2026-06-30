@@ -68,7 +68,7 @@ export default function ContactSection() {
       <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-24 min-h-screen flex flex-col justify-center">
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-xs font-bold tracking-[0.3em] uppercase text-neutral-500 block mb-4">
+          <span className="text-xs font-black uppercase tracking-[0.25em] text-neutral-500 block mb-4">
             Get in Touch
           </span>
           <h2 className="font-sans font-black text-4xl sm:text-6xl md:text-7xl lg:text-[80px] leading-[1.05] tracking-tight text-white mb-6">
