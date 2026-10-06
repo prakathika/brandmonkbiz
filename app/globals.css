@@ -9,6 +9,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-geo: var(--font-poppins), "Century Gothic", Futura, sans-serif;
+  --font-display: var(--font-montserrat), "Arial Black", sans-serif;
   --font-mono: ui-monospace, monospace;
 }
 
@@ -48,6 +51,16 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden; /* Ensure components inside don't spill out */
 }
 
+/* On phones/tablets, content can exceed one viewport — let sections grow
+   naturally instead of clipping, and let native touch scrolling work. */
+@media (max-width: 1023.98px) {
+  .snap-section {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+}
+
 /* Generic scrollbar hider */
 .no-scrollbar {
   -ms-overflow-style: none;  /* IE and Edge */
@@ -58,4 +71,126 @@ h1, h2, h3, h4, h5, h6 {
   display: none; /* Chrome, Safari and Opera */
 }
 
+.tree-atmosphere {
+  background: radial-gradient(ellipse at 52% 46%, rgba(29, 29, 28, 0.36), transparent 58%), #070808;
+}
 
+.tree-atmosphere-orb {
+  position: absolute;
+  width: min(48vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.12;
+  animation: tree-drift 24s ease-in-out infinite alternate;
+}
+
+.tree-atmosphere-orb-one {
+  left: 4%;
+  top: 16%;
+  background: radial-gradient(circle, rgba(163, 146, 114, 0.5), transparent 70%);
+}
+
+.tree-atmosphere-orb-two {
+  right: 2%;
+  bottom: -18%;
+  background: radial-gradient(circle, rgba(104, 105, 101, 0.32), transparent 70%);
+  animation-delay: -12s;
+}
+
+.tree-fog-layer {
+  position: absolute;
+  inset: -26%;
+  filter: blur(58px);
+  opacity: 0.3;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.tree-fog-layer-one {
+  background:
+    radial-gradient(ellipse at 18% 49%, rgba(173, 171, 162, 0.09), transparent 31%),
+    radial-gradient(ellipse at 73% 57%, rgba(145, 146, 142, 0.07), transparent 34%),
+    radial-gradient(ellipse at 46% 28%, rgba(128, 128, 124, 0.055), transparent 27%);
+  animation: tree-fog-drift-one 42s ease-in-out infinite alternate;
+}
+
+.tree-fog-layer-two {
+  opacity: 0.2;
+  background:
+    radial-gradient(ellipse at 38% 72%, rgba(172, 170, 163, 0.08), transparent 28%),
+    radial-gradient(ellipse at 84% 34%, rgba(131, 132, 128, 0.07), transparent 30%);
+  animation: tree-fog-drift-two 58s ease-in-out infinite alternate;
+}
+
+.tree-atmosphere-grain {
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.tree-atmosphere-vignette,
+.tree-vignette {
+  background: radial-gradient(ellipse at center, transparent 34%, rgba(0, 0, 0, 0.24) 72%, rgba(0, 0, 0, 0.78) 125%);
+}
+
+.tree-photo-placeholder {
+  background: radial-gradient(ellipse at 50% 36%, rgba(107, 102, 91, 0.15), transparent 54%), linear-gradient(150deg, rgba(255, 255, 255, 0.025), transparent 42%), #10100f;
+}
+
+.tree-control-button {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  background: rgba(10, 10, 10, 0.34);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 18px;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.tree-control-button:hover,
+.tree-control-reset:hover {
+  border-color: rgba(198, 181, 142, 0.7);
+  background: rgba(198, 181, 142, 0.1);
+  color: #eee5d4;
+}
+
+.tree-control-reset {
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  background: rgba(10, 10, 10, 0.34);
+  padding: 0 14px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+@keyframes tree-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(0.92); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.08); }
+}
+
+@keyframes tree-fog-drift-one {
+  from { transform: translate3d(-4%, 1%, 0) scale(0.96); opacity: 0.18; }
+  to { transform: translate3d(4%, -2%, 0) scale(1.04); opacity: 0.34; }
+}
+
+@keyframes tree-fog-drift-two {
+  from { transform: translate3d(3%, -2%, 0) scale(1.03); opacity: 0.12; }
+  to { transform: translate3d(-3%, 2%, 0) scale(0.98); opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-atmosphere-orb,
+  .tree-fog-layer { animation: none; }
+  .tree-character-node,
+  .tree-control-button,
+  .tree-control-reset,
+  .tree-menu-item { transition-duration: 0.01ms !important; }
+}

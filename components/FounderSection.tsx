@@ -1,28 +1,82 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import founderPortrait from "@/assets/founder img.png";
+import gsap from "gsap";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+import founderPortrait from "@/assets/founder-img.jpg";
+import { arunSignaturePath, arunSignatureViewBox } from "@/data/signaturePath";
+
+const [sigX, sigY, sigWidth, sigHeight] = arunSignatureViewBox.split(" ").map(Number);
 
 export default function FounderSection() {
+  const sigPathRef = useRef<SVGPathElement>(null);
+  const sigMaskRef = useRef<SVGRectElement>(null);
+
+  // Draw the handwritten signature once it scrolls into view
+  useEffect(() => {
+    const path = sigPathRef.current;
+    const mask = sigMaskRef.current;
+    if (!path || !mask) return;
+
+    gsap.registerPlugin(DrawSVGPlugin);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      gsap.set(path, { drawSVG: "0% 100%", fillOpacity: 1 });
+      gsap.set(mask, { attr: { width: sigWidth + 60 } });
+      return;
+    }
+
+    gsap.set(path, { drawSVG: "0%" });
+    gsap.set(mask, { attr: { width: 0 } });
+
+    let tween: gsap.core.Timeline | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        // Replay the handwriting every time the signature scrolls into view.
+        tween?.kill();
+        tween = gsap.timeline()
+          .to(mask, { attr: { width: sigWidth + 60 }, duration: 1.8, ease: "power1.inOut" })
+          .to(path, { drawSVG: "0% 100%", duration: 1.8, ease: "power1.inOut" }, "<")
+          .to(path, { fillOpacity: 1, duration: 0.5 }, "-=0.35");
+      } else {
+        // Reset so it can be drawn again on the next visit.
+        tween?.kill();
+        gsap.set(path, { drawSVG: "0%", fillOpacity: 0 });
+        gsap.set(mask, { attr: { width: 0 } });
+      }
+    }, { threshold: 0.4 });
+
+    observer.observe(path);
+    return () => {
+      observer.disconnect();
+      tween?.kill();
+    };
+  }, []);
+
   return (
     <section
       id="founder"
-      className="relative min-h-screen lg:h-screen w-full bg-[#eef1f6] overflow-y-auto lg:overflow-hidden"
+      className="relative min-h-screen lg:h-screen w-full bg-black overflow-y-auto lg:overflow-hidden"
     >
       <div className="mx-auto grid min-h-screen lg:h-full grid-cols-1 lg:grid-cols-2">
         {/* Left: Content */}
-        <div className="flex flex-col justify-center px-8 py-12 sm:px-14 lg:px-20 xl:px-28">
+        <div
+          className="flex flex-col lg:h-full lg:overflow-hidden px-8 py-8 sm:px-14 lg:px-16 lg:py-4 xl:px-24"
+        >
+          <div className="my-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
           >
-            <p className="mb-4 inline-flex items-center text-xs sm:text-sm font-black uppercase tracking-[0.2em]">
-              <span className="rounded-md bg-[#1a1a2e] px-3 py-1.5 text-white">The Founder</span>
+            <p className="mb-3 inline-flex items-center text-xs sm:text-sm font-black uppercase tracking-[0.2em]">
+              <span className="rounded-md bg-white px-3 py-1.5 text-black">The Founder</span>
             </p>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[0.85] tracking-tight text-[#1a1a2e]">
+            <h2 className="text-3xl sm:text-4xl md:text-4xl lg:text-[2rem] xl:text-5xl font-black uppercase leading-[0.9] tracking-tight text-white">
               Arunkumar
               <br />
               Visweswaran
@@ -34,21 +88,68 @@ export default function FounderSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.32, 0.72, 0, 1] }}
-            className="mt-6 max-w-xl space-y-4"
+            className="mt-3 max-w-xl space-y-3 lg:space-y-2"
           >
-            <p className="text-sm sm:text-base font-medium leading-relaxed text-neutral-700">
-              I founded BrandMonk to build businesses with monk-like focus, clarity, and integrity. Our journey began in F&amp;B with <span className="font-bold text-[#1a1a2e]">BOCS Pizza</span>, scaled fast, then rebounded from a 2019 trademark setback that closed 15 restaurants.
+            <p className="text-[13px] sm:text-sm font-medium leading-relaxed lg:leading-normal text-neutral-400">
+              I’ve always been someone who is willing to take a risk. And when I decide to do something, I’ve never waited for the right path. I’ve always built my way forward. I started my journey in marketing in 2002, with hospitality becoming part of it along the way, and over time that journey evolved into building businesses full time.
             </p>
 
-            <p className="text-sm sm:text-base font-medium leading-relaxed text-neutral-700">
-              Today, BrandMonk Group is a Coimbatore-based ecosystem spanning education (<span className="font-bold text-[#1a1a2e]">BrandMonk Academy</span>), hospitality (<span className="font-bold text-[#1a1a2e]">Creamy Crush</span>), consulting, and real estate. We put people first, never compromise quality for speed, and build value that outlasts trends.
+            <p className="text-[13px] sm:text-sm font-medium leading-relaxed lg:leading-normal text-neutral-400">
+              What began with just me has grown into a 100 people organisation across multiple businesses. But the scale has never been the part that excites me most. It is the process of figuring things out, experimenting, learning, and making things better.
             </p>
 
-            <p className="text-sm sm:text-base font-medium leading-relaxed text-neutral-700">
-              If this resonates, let&apos;s connect.
+            <p className="text-[13px] sm:text-sm font-medium leading-relaxed lg:leading-normal text-neutral-400">
+              Over the years, I’ve become more focused on creating value, delivering real outcomes, and becoming more valuable myself. I believe in staying humble, because there is always more to learn, while never settling for mediocrity. For me, business is ultimately about creating value for people, respecting the planet, and having a purpose bigger than profit. That is the thinking behind Brand Monk, staying grounded while continuing to grow.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-4">
+            <p className="text-[13px] sm:text-sm font-semibold leading-relaxed text-[#d4a62a]">
+              Some things are worth the struggle. I’ve always been willing to take it.
+            </p>
+
+            <div className="pt-1">
+              <svg
+                viewBox={arunSignatureViewBox}
+                className="h-auto w-[min(180px,60vw)] overflow-visible"
+                role="img"
+                aria-label="Arun Brandmonk handwritten signature"
+              >
+                <defs>
+                  <mask
+                    id="arun-signature-mask"
+                    maskUnits="userSpaceOnUse"
+                    x={sigX}
+                    y={sigY}
+                    width={sigWidth}
+                    height={sigHeight}
+                  >
+                    <rect
+                      ref={sigMaskRef}
+                      x={sigX}
+                      y={sigY}
+                      width={0}
+                      height={sigHeight}
+                      fill="#ffffff"
+                    />
+                  </mask>
+                </defs>
+                <path
+                  ref={sigPathRef}
+                  d={arunSignaturePath}
+                  mask="url(#arun-signature-mask)"
+                  fill="#ffffff"
+                  fillOpacity={0}
+                  stroke="#ffffff"
+                  strokeWidth={30}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500">
+                Founder, Brand Monk Group
+              </p>
+            </div>
+
+            <div className="mt-2 flex flex-wrap items-center gap-3">
               <a
                 href="https://www.linkedin.com/in/arunbrandmonk/"
                 target="_blank"
@@ -66,23 +167,24 @@ export default function FounderSection() {
                   e.preventDefault();
                   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-full border-2 border-[#1a1a2e] px-5 text-[11px] font-black uppercase tracking-[0.12em] text-[#1a1a2e] transition-all hover:bg-[#1a1a2e] hover:text-white hover:scale-105 cursor-pointer"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-full border-2 border-white/70 px-5 text-[11px] font-black uppercase tracking-[0.12em] text-white transition-all hover:bg-white hover:text-black hover:scale-105 cursor-pointer"
               >
                 Connect
               </a>
             </div>
           </motion.div>
+          </div>
         </div>
 
         {/* Right: Large Portrait Framed Card */}
-        <div className="hidden lg:flex items-center justify-center h-full px-12 xl:px-24 bg-gradient-to-b from-[#eef1f6] to-[#e4e7ec]">
-          <div className="relative w-full max-w-[520px] aspect-[3/4] rounded-[32px] overflow-hidden bg-white p-3 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.12)] border border-neutral-200/50">
-            <div className="relative w-full h-full rounded-[20px] overflow-hidden bg-neutral-100">
+        <div className="hidden lg:flex items-center justify-center h-full px-12 xl:px-24">
+          <div className="w-full max-w-[520px] rounded-[32px] bg-white p-3 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)]">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px]">
               <Image
                 src={founderPortrait}
                 alt="Arunkumar Visweswaran, Founder of BrandMonk Group"
                 fill
-                className="object-cover object-top"
+                className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />

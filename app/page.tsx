@@ -9,46 +9,9 @@ import FounderSection from "@/components/FounderSection";
 import FutureCyclingWord from "@/components/FutureCyclingWord";
 import AboutUsSection from "@/components/AboutUsSection";
 import Aurora from "@/components/Aurora";
-import HeroBackground from "@/components/HeroBackground";
+import DataBar from "@/components/DataBar";
+import SocialBitesSection from "@/components/SocialBitesSection";
 
-// Animated counter — counts up when in view, resets when out of view
-function Counter({ target, suffix = "" }: { target: number; suffix?: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !inView.current) {
-          inView.current = true;
-          setCount(0);
-          const duration = 1500;
-          const start = performance.now();
-          const tick = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-            setCount(Math.round(eased * target));
-            if (progress < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        } else if (!entry.isIntersecting) {
-          inView.current = false;
-          setCount(0);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-}
 
 const galleryImages: ImageItem[] = [
   { src: "/gallery/img  (1).webp", alt: "Brandmonk Academy students in digital marketing training session, Coimbatore" },
@@ -337,54 +300,63 @@ interface BusinessCategory {
 
 const businessCategories: BusinessCategory[] = [
   {
-    id: "education",
-    name: "Education",
-    image: "/images/bma-academy-bg.jpg",
+    id: "consulting",
+    name: "Consulting",
+    image: "/images/bg_brandmonk_consulting.jpg",
     description:
-      "Building the future of learning in India. From agency-integrated digital marketing academies to multilingual EdTech platforms and college guidance systems.",
-    brands: [
-      {
-        title: "Brandmonk Academy",
-        image: "/images/BMA.png",
-        bgImage: "/images/bg_bma_academy.png",
-        description:
-          "India's pioneering agency-integrated digital marketing & creative skills institute. Students learn by working on live client projects from Day 1 — mastering SEO, ads, design, AI tools, video editing, and more. Real skills. Real outcomes. 100% placement focus.",
-        link: "https://brandmonkacademy.com/",
-        linkLabel: "Learn More about the Academy",
-      },
-      {
-        title: "Digital Learners Hub",
-        image: "/images/DLH.png",
-        bgImage: "/images/bg_dlh.jpg",
-        description:
-          "India's multilingual EdTech platform delivering practical, job-ready courses in the language you think in. From digital skills to career development, we make quality education accessible across Tier 2 and Tier 3 India — so every learner can compete, regardless of background.",
-        link: "https://digitallearnershub.com/",
-        linkLabel: "Explore the Hub",
-      },
-    ],
-  },
-  {
-    id: "hospitality-fnb",
-    name: "Hospitality & F&B",
-    image: "/images/f-and-b.jpg",
-    description:
-      "End-to-end restaurant consulting and operational expertise for India's most challenging industry. From menu engineering to kitchen design and launch marketing.",
+      "Full-service brand consulting and premium interior design — growing ambitious businesses and crafting considered spaces.",
     brands: [
       {
         title: "Brandmonk Consulting",
         image: "/images/consult.png",
         bgImage: "/images/bg_brandmonk_consulting.jpg",
         description:
-          "Full-service digital marketing and brand growth partner. We combine data-driven strategies with deep human insights to deliver ROI-focused results for ambitious businesses.",
+          "Brand Monk Consulting acts as the digital acquisition arm for our group and our clients. We combine advanced performance marketing with AI automation to engineer predictable, scalable business growth.",
         link: "https://brandmonkconsulting.com/",
         linkLabel: "Explore Consulting Services",
       },
+      {
+        title: "Zika Designs",
+        image: "/images/ZIKA designs.png",
+        bgImage: "/images/zika-bg.jpg",
+        description:
+          "Zika Designs executes the physical manifestation of a brand, building high-end interiors for commercial, hospitality, and residential spaces. We combine smart space planning with premium aesthetics to create environments that perform as well as they look.",
+        link: "https://zikadesigns.com/",
+        linkLabel: "Explore Interior Work",
+      },
+    ],
+  },
+  {
+    id: "artificial-intelligence",
+    name: "Artificial Intelligence",
+    image: "/images/ai-agent.png",
+    description:
+      "AI agents and automation systems born from our own operations. Intelligent workflows that run marketing, service, and growth around the clock.",
+    brands: [
+      {
+        title: "pickMyAIAgent",
+        image: "/images/logo-bm.jpg",
+        bgImage: "/images/ai-agent.png",
+        description:
+          "PickMyAIAgent serves as a curated marketplace for specialized AI agents, SaaS tools, and business automation software. We give growing companies instant access to plug-and-play AI solutions designed to streamline every area of operations.",
+        link: "https://pickmyaiagent.com/",
+        linkLabel: "Explore AI Agents",
+      },
+    ],
+  },
+  {
+    id: "hospitality-fnb",
+    name: "Food & Beverages",
+    image: "/images/f-and-b.jpg",
+    description:
+      "End-to-end restaurant consulting and operational expertise for India's most challenging industry. From menu engineering to kitchen design and launch marketing.",
+    brands: [
       {
         title: "Restaurant Consulting",
         image: "/images/RESTAURANT CONSULT.png",
         bgImage: "/images/bg_restaurant_consult.jpg",
         description:
-          "End-to-end restaurant development — vendor sourcing, SOPs, staff recruitment, interior and kitchen design, menu engineering, branding, and launch marketing.",
+          "Restaurant Consulting delivers end-to-end operational blueprints for food brands, cafés, and cloud kitchens. From kitchen workflows to menu engineering, we install the exact systems needed to run a profitable food business.",
         link: "https://restaurantconsulting.in/",
         linkLabel: "Consult With Our Experts",
       },
@@ -393,7 +365,7 @@ const businessCategories: BusinessCategory[] = [
         image: "/images/BOCS.png",
         bgImage: "/images/bg_bocs_pizza.png",
         description:
-          "A distinctive F&B concept built on bold flavors and memorable dining experiences. Every dish tells a story, every visit leaves an impression.",
+          "BOCS Pizza is our flagship food franchise offering a high-value, square-pizza menu built for local palates. It operates on a zero-friction, highly efficient retail model that guarantees consistent quality and high margins.",
         linkLabel: "View Menu & Details",
       },
       {
@@ -407,73 +379,29 @@ const businessCategories: BusinessCategory[] = [
     ],
   },
   {
-    id: "pet-care",
-    name: "Pet Care",
-    image: "/images/pet-care.jpg",
+    id: "education",
+    name: "Education",
+    image: "/images/bma-academy-bg.jpg",
     description:
-      "Innovative digital-first ventures redefining service delivery across South India. Technology-driven solutions built for real-world impact.",
+      "Building the future of learning in India. From agency-integrated digital marketing academies to multilingual EdTech platforms and college guidance systems.",
     brands: [
       {
-        title: "BrandMonk Pet Care",
-        image: "/images/ZUTAIL.png",
-        bgImage: "/images/bg_pet_care.png",
+        title: "Brandmonk Academy",
+        image: "/images/BMA.png",
+        bgImage: "/images/bg_bma_academy.png",
         description:
-          "Premium, compassionate solutions for pet owners — because every family member deserves the best. Ready to build something meaningful?",
-        link: "https://zutail.com/",
-        linkLabel: "Explore Collaboration Opportunities",
+          "Brand Monk Academy is an agency-backed digital skills institute training professionals in AI-integrated marketing, design, and data analytics. We replace traditional theory with real-world execution to build employable talent.",
+        link: "https://brandmonkacademy.com/",
+        linkLabel: "Learn More about the Academy",
       },
       {
-        title: "Zutail",
-        image: "/images/ZUTAIL.png",
-        bgImage: "/images/bg_pet_care.png",
+        title: "Digital Learners Hub",
+        image: "/images/DLH.png",
+        bgImage: "/images/bg_dlh.jpg",
         description:
-          "South India's most loved pet grooming brand — 85,000+ happy customers and doorstep care delivered with expertise and genuine love for animals.",
-        link: "https://zutail.com/",
-        linkLabel: "Book Doorstep Grooming",
-      },
-    ],
-  },
-  {
-    id: "real-estate",
-    name: "Real Estate & Interiors",
-    image: "/images/real-estate.jpg",
-    description:
-      "Premium residential and commercial real estate development alongside custom interior design and craftsmanship. Building and styling homes of distinction.",
-    brands: [
-      {
-        title: "Real Estate Development",
-        image: "/images/REAL ESTATE.png",
-        bgImage: "/images/bg_real_estate.png",
-        description:
-          "Strategic residential and commercial real estate acquisition and development, crafting state-of-the-art living spaces and premium business hubs.",
-        linkLabel: "Explore Properties",
-      },
-      {
-        title: "Zika Design",
-        image: "/images/ZIKA designs.png",
-        bgImage: "/images/zika-bg.jpg",
-        description:
-          "Premium interior design across South India — bedrooms, modular kitchens, false ceilings, and full-home projects. Always custom, always considered.",
-        link: "https://zikadesigns.com/",
-        linkLabel: "Explore Interior Work",
-      },
-    ],
-  },
-  {
-    id: "global-trading",
-    name: "Global Trading",
-    image: "https://content3.jdmagicbox.com/comp/coimbatore/k6/0422px422.x422.211227183034.e6k6/catalogue/brand-monk-academy-r-s-puram-coimbatore-digital-marketing-courses-v9heiodl11.jpg",
-    description:
-      "Strategic international trading connecting global supply chains with integrity. Specialized in diverse market commodities and cross-border operations.",
-    brands: [
-      {
-        title: "Vision Traders",
-        image: "/images/VT.png",
-        bgImage: "/images/bg_vision_traders.png",
-        description:
-          "Vision Traders is a prominent name involved in the business of trading and wholesaling of quality tested products. We commenced as a sole proprietorship entity.",
-        link: "https://thevisiontraders.com/",
-        linkLabel: "Explore Vision Traders",
+          "Digital Learners Hub democratizes high-income skills by providing expert-led digital training in regional languages. We equip ambitious individuals with actionable knowledge across technical, creative, and commercial fields to create new revenue streams.",
+        link: "https://digitallearnershub.com/",
+        linkLabel: "Explore the Hub",
       },
     ],
   },
@@ -519,15 +447,10 @@ function TypewriterLine({ text, delay = 0 }: { text: string; delay?: number }) {
 
 // 3. HOME PAGE - HERO SECTION WITH CENTERED LOGO + INTEGRATED GALLERY SECTION + MULTI-PAGE BLOG WEBSITE
 function Homepage({ active }: HomepageProps) {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme] = useState<"dark" | "light">("dark");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero-section");
   const activeSectionRef = useRef("hero-section");
-  const [aboutDrawerOpen, setAboutDrawerOpen] = useState(false);
-  const lastClosedTime = useRef(0);
-  const aboutDrawerOpenRef = useRef(false);
-  const drawerOpenedFromRef = useRef<string>("");
-  const isTransitioningRef = useRef(false);
 
   useEffect(() => {
     activeSectionRef.current = activeSection;
@@ -555,96 +478,13 @@ function Homepage({ active }: HomepageProps) {
       { threshold: 0.3 }
     );
 
-    const ids = ["hero-section", "founder", "business", "gallery", "contact-form-section"];
+    const ids = ["hero-section", "about", "founder", "business", "gallery", "contact-form-section"];
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, [active]);
-
-  // Sync drawer open state to ref and global flag for LenisProvider
-  useEffect(() => {
-    aboutDrawerOpenRef.current = aboutDrawerOpen;
-    (window as any).aboutDrawerOpen = aboutDrawerOpen;
-  }, [aboutDrawerOpen]);
-
-  // Stop/start Lenis when drawer opens/closes
-  useEffect(() => {
-    if (aboutDrawerOpen) {
-      (window as any).lenis?.stop();
-    } else if (active) {
-      (window as any).lenis?.start();
-    }
-  }, [aboutDrawerOpen, active]);
-
-  // Intercept scroll on hero to open About Us drawer, and close at drawer boundaries
-  useEffect(() => {
-    if (!active) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      const onHero = activeSectionRef.current === "hero-section";
-      const drawerOpen = aboutDrawerOpenRef.current;
-
-      // Scroll down from hero → open drawer (with cooldown after manual close)
-      if (onHero && !drawerOpen && e.deltaY > 0 && !isTransitioningRef.current) {
-        if (Date.now() - lastClosedTime.current < 800) return;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        isTransitioningRef.current = true;
-        drawerOpenedFromRef.current = "hero-section";
-        setAboutDrawerOpen(true);
-        setTimeout(() => { isTransitioningRef.current = false; }, 700);
-        return;
-      }
-
-      // Drawer is open — let the drawer content scroll freely; do not close on boundaries
-      if (drawerOpen) {
-        const drawerContent = document.querySelector('.about-drawer-content') as HTMLElement | null;
-        if (!drawerContent) return;
-
-        // Always stop Lenis from processing
-        e.preventDefault();
-        e.stopImmediatePropagation();
-
-        // Manually scroll the drawer content
-        drawerContent.scrollTop += e.deltaY;
-      }
-    };
-
-    // Touch support for mobile
-    let touchStartY = 0;
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
-    };
-    const handleTouchEnd = (e: TouchEvent) => {
-      const deltaY = touchStartY - e.changedTouches[0].clientY;
-      if (Math.abs(deltaY) < 50) return;
-
-      const onHero = activeSectionRef.current === "hero-section";
-      const drawerOpen = aboutDrawerOpenRef.current;
-
-      if (onHero && !drawerOpen && deltaY > 0 && !isTransitioningRef.current) {
-        if (Date.now() - lastClosedTime.current < 800) return;
-        isTransitioningRef.current = true;
-        drawerOpenedFromRef.current = "hero-section";
-        setAboutDrawerOpen(true);
-        setTimeout(() => { isTransitioningRef.current = false; }, 700);
-        return;
-      }
-
-      // Drawer is open — let native touch scrolling handle the drawer content; do not close on boundaries
-    };
-
-    window.addEventListener("wheel", handleWheel, { passive: false, capture: true });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchend", handleTouchEnd, { passive: true });
-    return () => {
-      window.removeEventListener("wheel", handleWheel, { capture: true } as EventListenerOptions);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchend", handleTouchEnd);
-    };
   }, [active]);
 
   return (
@@ -660,16 +500,12 @@ function Homepage({ active }: HomepageProps) {
       >
         <div className="flex w-full items-center justify-center relative">
           {/* Desktop Navbar Links */}
-          <div className="hidden md:flex items-center gap-6 text-[13px] font-black uppercase tracking-[0.22em]">
-            <button type="button" onClick={() => document.getElementById("hero-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Home</button>
-            <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <button type="button" onClick={() => { drawerOpenedFromRef.current = activeSectionRef.current; setAboutDrawerOpen(true); }} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>About Us</button>
-            <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <button type="button" onClick={() => document.getElementById("founder")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>The Founder</button>
-            <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <button type="button" onClick={() => document.getElementById("business")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Business</button>
-            <span className={theme === "light" ? "text-black/15" : "text-white/15"}>|</span>
-            <button type="button" onClick={() => document.getElementById("contact-form-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[13px] font-black uppercase tracking-[0.22em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Contact</button>
+          <div className="hidden md:flex items-center gap-5 text-[11px] font-black uppercase tracking-[0.18em] lg:gap-7">
+            <button type="button" onClick={() => document.getElementById("hero-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Home</button>
+            <button type="button" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Our Story</button>
+            <button type="button" onClick={() => document.getElementById("business")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Our Ventures</button>
+            <button type="button" onClick={() => document.getElementById("founder")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>From the Founder</button>
+            <button type="button" onClick={() => document.getElementById("contact-form-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Connect with us</button>
           </div>
 
           {/* Mobile Menu Toggle + Waveform Bars */}
@@ -699,18 +535,6 @@ function Homepage({ active }: HomepageProps) {
             </div>
           </div>
 
-          {/* Theme Pill Toggle */}
-          <button 
-            onClick={() => setTheme(prev => prev === "dark" ? "light" : "dark")}
-            className={`absolute right-6 md:right-10 w-12 h-6 rounded-full p-0.5 transition-colors cursor-pointer border ${theme === "light" ? "bg-stone-200 border-black/10" : "bg-neutral-900 border-white/10"}`}
-          >
-            <motion.div 
-              layout
-              className={`w-[18px] h-[18px] rounded-full shadow-md ${theme === "light" ? "bg-black" : "bg-white"}`}
-              animate={{ x: theme === "light" ? 22 : 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            />
-          </button>
         </div>
       </nav>
 
@@ -719,117 +543,46 @@ function Homepage({ active }: HomepageProps) {
         id="hero-section"
         className="relative h-screen w-full overflow-hidden bg-black text-white select-none snap-section"
       >
-        {/* Professional dark corporate background */}
-        <HeroBackground />
-
-        {/* Light overlay — background image already darkened */}
-        <div className="absolute inset-0 bg-black/20 pointer-events-none" />
-
         {/* Hero content */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 sm:px-12 md:px-16 lg:px-24 pointer-events-none">
-          <div className="max-w-3xl text-center">
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={active ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1], delay: 0.5 }}
-              className="mb-2 font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight text-white uppercase leading-[1.05]"
-            >
-              BrandMonk Group
-            </motion.h1>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              animate={active ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1], delay: 0.6 }}
-              className="mb-6 font-black text-xl sm:text-2xl md:text-3xl tracking-tight text-white/90 uppercase leading-[1.1]"
-            >
-              Building Enduring Legacies
-            </motion.h2>
+        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
+          <motion.img
+            src="/brandmonk-logo.svg"
+            alt="BrandMonk Group"
+            initial={{ opacity: 0, y: 30 }}
+            animate={active ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1], delay: 0.5 }}
+            className="w-[94vw] max-w-none h-auto"
+          />
 
-            {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={active ? { opacity: 1 } : {}}
-              transition={{ duration: 1, delay: 0.8 }}
-              className="mx-auto mb-5 max-w-xl text-sm sm:text-base font-medium leading-relaxed text-white/75"
-            >
-              We create, scale, and nurture ventures rooted in clarity, discipline, and genuine purpose. Six industries. One philosophy. Built to last generations.
-            </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={active ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 1, ease: [0.32, 0.72, 0, 1], delay: 0.8 }}
+            className="mt-4 sm:mt-6 font-geo text-[#d4a62a] text-3xl sm:text-4xl md:text-5xl"
+          >
+            of companies
+          </motion.p>
 
-            {/* Highlighted Stat Boxes */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={active ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 1.1 }}
-              className="mx-auto mb-6 grid grid-cols-4 gap-2 sm:gap-3 max-w-xl pointer-events-auto"
-            >
-              {[
-                { label: "Years", target: 15, suffix: "+" },
-                { label: "Industries", target: 6, suffix: "" },
-                { label: "Ventures", target: 6, suffix: "+" },
-                { label: "Philosophy", target: 1, suffix: "" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-lg border border-white/10 bg-white/5 backdrop-blur-sm px-2 py-2.5 sm:px-3 sm:py-3 text-center"
-                >
-                  <p className="text-base sm:text-lg font-black text-white">
-                    <Counter target={stat.target} suffix={stat.suffix} />
-                  </p>
-                  <p className="text-[8px] sm:text-[10px] font-semibold uppercase tracking-wider text-white/50">{stat.label}</p>
-                </div>
-              ))}
-            </motion.div>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={active ? { opacity: 1 } : {}}
-              transition={{ duration: 0.8, delay: 1.4 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3 pointer-events-auto"
-            >
-              <button
-                onClick={() => document.getElementById("business")?.scrollIntoView({ behavior: "smooth" })}
-                className="group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-6 text-xs font-bold uppercase tracking-widest text-black transition-all hover:bg-white/90 hover:scale-105 cursor-pointer"
-              >
-                Explore Our Ventures
-                <svg
-                  className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
-              </button>
-              <button
-                onClick={() => { drawerOpenedFromRef.current = activeSectionRef.current; setAboutDrawerOpen(true); }}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/60 px-6 text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-white hover:text-black cursor-pointer"
-              >
-                About Us
-              </button>
-            </motion.div>
-          </div>
-
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={active ? { opacity: 1 } : {}}
+            transition={{ duration: 1, delay: 1.1 }}
+            className="mt-5 sm:mt-7 max-w-md font-geo font-bold text-sm sm:text-base leading-relaxed text-[#f2e8d5]/80"
+          >
+            We started by solving one problem. Along the way, we discovered new problems worth solving and kept building.
+          </motion.p>
         </div>
       </section>
 
-      <AboutUsSection
-        isDrawerOpen={aboutDrawerOpen}
-        onDrawerClose={() => {
-          setAboutDrawerOpen(false);
-          lastClosedTime.current = Date.now();
-        }}
-      />
-
-      <FounderSection />
+      <AboutUsSection />
 
       <BusinessHomeSection />
+
+      <SocialBitesSection />
+
+      <DataPhilosophySection />
+
+      <FounderSection />
 
       <GalleryHomeSection theme={theme} />
 
@@ -866,33 +619,32 @@ function Homepage({ active }: HomepageProps) {
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                drawerOpenedFromRef.current = activeSectionRef.current;
-                setAboutDrawerOpen(true);
+                document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
               }}
               className="text-2xl font-black uppercase tracking-widest hover:text-[#F5A800] transition-colors"
             >
-              About Us
+              Our Story
             </button>
             <a 
               href="#founder" 
               onClick={() => setMobileMenuOpen(false)}
               className="text-2xl font-black uppercase tracking-widest hover:text-[#F5A800] transition-colors"
             >
-              The Founder
+              From the Founder
             </a>
             <a 
               href="#business" 
               onClick={() => setMobileMenuOpen(false)}
               className="text-2xl font-black uppercase tracking-widest hover:text-[#F5A800] transition-colors"
             >
-              Business
+              Our Ventures
             </a>
             <a
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
               className="text-2xl font-black uppercase tracking-widest hover:text-[#F5A800] transition-colors"
             >
-              Contact
+              Connect with us
             </a>
           </motion.div>
         )}
@@ -1012,14 +764,14 @@ function ContactHomeSection() {
       id="contact"
       className="bg-[#0d0d0d] text-white"
     >
-      <div id="contact-form-section" className="snap-section min-h-screen h-[100dvh] flex flex-col justify-between px-6 md:px-10 lg:px-16 pt-8 pb-6 w-full overflow-y-auto no-scrollbar">
-        <div className="mx-auto max-w-7xl w-full flex-grow flex flex-col justify-center py-6">
+      <div id="contact-form-section" className="snap-section min-h-screen h-[100dvh] flex flex-col justify-between px-6 md:px-10 lg:px-16 pt-6 pb-4 w-full overflow-y-auto no-scrollbar">
+        <div className="mx-auto max-w-7xl w-full flex-grow flex flex-col justify-center py-4">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
-            className="mb-8 shrink-0"
+            className="mb-6 shrink-0"
           >
             <p className="mb-2 text-xs font-black uppercase tracking-[0.25em] text-neutral-500">
               Get in Touch
@@ -1176,6 +928,46 @@ function ContactHomeSection() {
   );
 }
 
+function DataPhilosophySection() {
+  const paragraphs = [
+    "Brand Monk Group is rooted in one simple belief: the way we build matters as much as what we build. The foundation comes from the Buddhist thinking, discipline in action, perseverance through difficulty and detachment from outcomes. These principles shape how we make decisions, lead people, respond to failure, and approach growth.",
+    "For us, being a Monk does not mean stepping away from the world. It means being fully engaged with it without losing perspective, ambitious enough to pursue what matters, humble enough to keep learning, and clear-minded enough to know what is worth holding on to. This philosophy sits at the core of Brand Monk Group, influencing not just what we do, but how we choose to do it.",
+  ];
+
+  return (
+    <section
+      id="philosophy"
+      className="snap-section relative flex h-[100dvh] w-full flex-col overflow-hidden bg-white text-black"
+    >
+      <DataBar />
+      <div className="flex min-h-0 flex-1 flex-col justify-center px-6 py-8 sm:px-10 lg:px-24">
+        <motion.h2
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.55, ease: [0.32, 0.72, 0, 1] }}
+          className="text-3xl font-black uppercase leading-none tracking-tight text-black sm:text-5xl lg:text-7xl"
+        >
+          Monk Philosophy
+        </motion.h2>
+        <div className="mt-6 grid max-w-6xl gap-4 text-[13px] leading-relaxed text-neutral-600 sm:mt-8 sm:gap-6 sm:text-base lg:grid-cols-2 lg:text-lg lg:leading-relaxed">
+          {paragraphs.map((paragraph, index) => (
+            <motion.p
+              key={index}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.1 + index * 0.08, ease: [0.32, 0.72, 0, 1] }}
+            >
+              {paragraph}
+            </motion.p>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function BusinessHomeSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -1245,23 +1037,27 @@ function BusinessHomeSection() {
     <section
       ref={sectionRef}
       id="business"
-      className="flex min-h-[100dvh] lg:h-[100dvh] items-center bg-[#0b0b0b] px-6 py-12 lg:py-16 text-white snap-section"
+      className="relative flex min-h-[100dvh] flex-col justify-center bg-black px-6 py-4 text-white snap-section lg:h-[100dvh] lg:py-6"
     >
-      <div className="mx-auto grid w-full max-w-7xl gap-6 lg:gap-10 lg:grid-cols-[420px_1fr] items-center">
+      <div className="mx-auto grid min-h-0 w-full max-w-[1600px] flex-1 content-center items-center gap-3 lg:grid-cols-[360px_1fr] lg:gap-6">
         {/* Left: Heading + Category Pills */}
-        <aside className="flex flex-col justify-center">
+        <aside className="flex flex-col justify-center lg:justify-start lg:pt-56 lg:-ml-4">
           <motion.h2
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
-            className="mb-6 lg:mb-10 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white"
+            className="mb-4 lg:mb-0 lg:absolute lg:left-10 lg:top-10 lg:z-10 text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-black tracking-tight leading-[1.05] text-white"
           >
-            Business Areas
+            COG
+            <br />
+            WHEEL
+            <br />
+            MODEL
           </motion.h2>
 
           <motion.div
-            className="flex flex-col items-start gap-2"
+            className="grid grid-cols-2 items-stretch gap-2 w-full lg:flex lg:flex-col"
             onMouseEnter={() => setIsFlowPaused(true)}
             onMouseLeave={() => setIsFlowPaused(false)}
             initial="hidden"
@@ -1283,20 +1079,21 @@ function BusinessHomeSection() {
                 }}
                 transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
                 onClick={() => handleCategoryClick(index)}
-                className={`rounded-2xl px-6 py-3 text-base md:px-8 md:py-4 md:text-lg lg:px-10 lg:py-5 lg:text-lg transition-all duration-300 ${
+                className={`w-full rounded-2xl px-4 py-2 text-left text-sm whitespace-nowrap leading-tight sm:text-base md:px-6 md:py-3 md:text-lg lg:px-8 lg:py-4 lg:text-lg transition-all duration-300 ${
                   activeIndex === index
                     ? "bg-white text-black font-semibold"
-                    : "bg-white/[0.04] text-neutral-300 hover:bg-white/[0.10] hover:text-white border border-white/[0.06] font-medium"
+                    : "bg-neutral-800 text-neutral-300 hover:bg-neutral-700 hover:text-white border border-neutral-700 font-medium"
                 }`}
               >
-                {cat.name}
+                <span className="font-black text-[#d4a62a] text-2xl lg:text-3xl mr-0.5">{cat.name.charAt(0)}</span>
+                {cat.name.slice(1)}
               </motion.button>
             ))}
           </motion.div>
         </aside>
 
         {/* Right: Image Card with Overlay */}
-        <div className="relative h-[50vh] md:h-[55vh] lg:h-[75vh] w-full overflow-hidden rounded-[20px] bg-neutral-900">
+        <div className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] lg:h-[82vh] w-full overflow-hidden rounded-[20px] bg-neutral-900">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeBrand ? (activeBrand.bgImage || activeCategory.image) : activeCategory.image}
@@ -1397,29 +1194,27 @@ function BusinessHomeSection() {
             </AnimatePresence>
           </div>
 
-          {/* Bottom-right Navigation Arrows */}
-          <div className="absolute bottom-6 right-6 z-10 flex items-center gap-2 md:bottom-8 md:right-8">
-            <button
-              type="button"
-              aria-label="Previous"
-              onClick={handlePrev}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
-            >
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2.5">
-                <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              aria-label="Next"
-              onClick={handleNext}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black"
-            >
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2.5">
-                <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
+          {/* Side Navigation Arrows */}
+          <button
+            type="button"
+            aria-label="Previous"
+            onClick={handlePrev}
+            className="absolute bottom-6 left-6 z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white/50 bg-black/30 text-white backdrop-blur-md shadow-lg transition-all hover:bg-white hover:text-black hover:scale-110 cursor-pointer md:bottom-8 md:left-8"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="2.5">
+              <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Next"
+            onClick={handleNext}
+            className="absolute bottom-6 right-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white text-black shadow-lg transition-all hover:scale-110 hover:bg-white/90 cursor-pointer md:bottom-8 md:right-8"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="2.5">
+              <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
