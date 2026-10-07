@@ -3,6 +3,7 @@
 :root {
   --background: #000000;
   --foreground: #ffffff;
+  --header-h: 3.5rem; /* ~56px — measured fixed nav height */
 }
 
 @theme inline {
@@ -17,6 +18,44 @@
 
 html {
   background: #000000;
+  overflow-x: hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Viewport-height helpers with 100vh fallback for older browsers.
+   .safe-full  = growable floor (flow sections — content can never clip)
+   .safe-fixed = exact viewport height (pinned slides) */
+.safe-full {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.safe-fixed {
+  height: 100vh;
+  height: 100svh;
+}
+
+/* Keeps hero content clear of the fixed nav + notch */
+.hero-pad {
+  padding-top: calc(var(--header-h) + env(safe-area-inset-top));
+}
+
+/* Hero logo — width-driven like before (94vw mobile / 65vw desktop), but
+   max-height caps it to the space above the tagline. The browser re-solves
+   the other dimension from the intrinsic ratio, so it can never crop.
+   (No calc multiplication — Lightning CSS drops those rules.)
+   144px ≈ tagline height + gaps + breathing room. */
+.hero-logo {
+  width: 94vw;
+  height: auto;
+  max-height: calc(100svh - var(--header-h) - 9rem);
+  object-fit: contain; /* keeps the logo's ratio when the height cap binds */
+  object-position: center;
+}
+@media (min-width: 640px) {
+  .hero-logo {
+    width: 65vw;
+  }
 }
 
 body {
@@ -24,6 +63,29 @@ body {
   color: #ffffff;
   font-family: var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
   overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+p,
+a,
+li,
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+/* iOS zoom guard for any unstyled form fields */
+input:not([class]),
+select:not([class]),
+textarea:not([class]) {
+  font-size: 16px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -43,21 +105,123 @@ h1, h2, h3, h4, h5, h6 {
   display: none; /* Chrome, Safari and Opera */
 }
 
+/* Mobile-first: sections grow naturally with content. Fixed viewport-height
+   slides only exist from the desktop breakpoint (matches Tailwind lg). */
 .snap-section {
-  height: 100vh;
-  height: 100dvh;
   width: 100%;
   position: relative;
-  overflow: hidden; /* Ensure components inside don't spill out */
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
 }
 
-/* On phones/tablets, content can exceed one viewport — let sections grow
-   naturally instead of clipping, and let native touch scrolling work. */
-@media (max-width: 1023.98px) {
+@media (min-width: 1024px) {
   .snap-section {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden; /* Ensure components inside don't spill out */
+  }
+}
+
+
+/* Our Story paragraphs — justified so both edges align evenly */
+.story-para {
+  text-align: justify !important;
+  text-justify: inter-word;
+  text-align-last: left;
+}
+/* Each animated line is its own block, so justify must be applied per-line:
+   justify the single line inside every reveal wrapper, but leave the true
+   last line of the paragraph ragged-left. */
+.story-line {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: justify;
+}
+.story-line.story-line-last {
+  text-align-last: left;
+}
+
+/* Shared responsive horizontal padding — one edge line for all sections.
+   Mobile-first ladder: base -> 560 -> 960 -> 1280 -> 1920 */
+.site-px {
+  padding-inline: clamp(14px, 4vw, 24px);
+}
+@media (min-width: 560px) {
+  .site-px { padding-inline: 1.5rem; }
+}
+@media (min-width: 960px) {
+  .site-px { padding-inline: 3rem; }
+}
+@media (min-width: 1280px) {
+  .site-px { padding-inline: 4rem; }
+}
+@media (min-width: 1920px) {
+  .site-px { padding-inline: 5rem; }
+}
+
+/* Short screens (<= 700px height laptops, or landscape phones <= 500px):
+   compress Founder + Philosophy + Cog Wheel so nothing clips. */
+@media (min-width: 1024px) and (max-height: 700px),
+       (max-height: 500px) and (orientation: landscape) {
+  .founder-left {
+    padding-block: 0.5rem !important;
+  }
+  .founder-left h2 {
+    font-size: 1.5rem !important;
+  }
+  .founder-left p {
+    font-size: 0.75rem !important;
+    line-height: 1.45 !important;
+  }
+  .founder-left .founder-sig {
+    width: 120px !important;
+  }
+  #data-bar article {
+    min-height: 100px !important;
+    padding-block: 0.75rem !important;
+  }
+  #data-bar article p {
+    font-size: 1.875rem !important;
+  }
+  #philosophy h2 {
+    font-size: 2.25rem !important;
+  }
+  #philosophy .grid {
+    margin-top: 0.75rem !important;
+    gap: 0.75rem !important;
+  }
+  #philosophy p {
+    font-size: 0.8125rem !important;
+    line-height: 1.5 !important;
+  }
+  #philosophy .flex-1 {
+    padding-block: 0.5rem !important;
+  }
+  /* Cog Wheel: shrink the left column so nothing clips on short screens */
+  #business h2 {
+    font-size: 2.5rem !important;
+    line-height: 1 !important;
+  }
+  #business aside p {
+    margin-bottom: 1rem !important;
+  }
+  #business aside button {
+    padding-block: 0.625rem !important;
+  }
+}
+
+/* Mobile "Bites from Social Media" carousel — card is sized by height so the
+   9:16 frame matches the video (no crop), and the scroller is exactly one
+   card wide so neighbors are clipped with zero peek. */
+@media not all and (min-width: 1024px) {
+  .social-scroller {
+    --card-h: clamp(260px, calc(100svh - var(--header-h) - 15rem), 560px);
+    width: calc(var(--card-h) * 9 / 16);
+    margin-inline: auto;
+  }
+  .social-scroller > [data-card] {
+    height: var(--card-h);
   }
 }
 

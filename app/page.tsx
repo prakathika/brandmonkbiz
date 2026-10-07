@@ -501,11 +501,11 @@ function Homepage({ active }: HomepageProps) {
         <div className="flex w-full items-center justify-center relative">
           {/* Desktop Navbar Links */}
           <div className="hidden md:flex items-center gap-5 text-[11px] font-black uppercase tracking-[0.18em] lg:gap-7">
-            <button type="button" onClick={() => document.getElementById("hero-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Home</button>
-            <button type="button" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Our Story</button>
-            <button type="button" onClick={() => document.getElementById("business")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Our Ventures</button>
-            <button type="button" onClick={() => document.getElementById("founder")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>From the Founder</button>
-            <button type="button" onClick={() => document.getElementById("contact-form-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-sans text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Connect with us</button>
+            <button type="button" onClick={() => document.getElementById("hero-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-geo text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Home</button>
+            <button type="button" onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-geo text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Our Story</button>
+            <button type="button" onClick={() => document.getElementById("business")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-geo text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Our Ventures</button>
+            <button type="button" onClick={() => document.getElementById("founder")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-geo text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>From the Founder</button>
+            <button type="button" onClick={() => document.getElementById("contact-form-section")?.scrollIntoView({ behavior: "smooth" })} className={`bg-transparent p-0 font-geo text-[11px] font-black uppercase tracking-[0.18em] ${theme === "light" ? "text-neutral-600 hover:text-black" : "text-neutral-400 hover:text-white"} transition-colors cursor-pointer`}>Connect with us</button>
           </div>
 
           {/* Mobile Menu Toggle + Waveform Bars */}
@@ -541,27 +541,18 @@ function Homepage({ active }: HomepageProps) {
       {/* SECTION 1: HERO WITH PROFESSIONAL DARK BACKGROUND */}
       <section
         id="hero-section"
-        className="relative h-screen w-full overflow-hidden bg-black text-white select-none snap-section"
+        className="safe-full relative w-full overflow-hidden bg-black text-white select-none snap-section"
       >
         {/* Hero content */}
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
+        <div className="hero-pad safe-full relative z-10 flex flex-col items-center justify-center px-6 text-center">
           <motion.img
-            src="/brandmonk-logo.svg"
+            src="/brandmonk-group-logo.svg"
             alt="BrandMonk Group"
             initial={{ opacity: 0, y: 30 }}
             animate={active ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 1.2, ease: [0.32, 0.72, 0, 1], delay: 0.5 }}
-            className="w-[94vw] max-w-none h-auto"
+            className="hero-logo h-auto"
           />
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={active ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, ease: [0.32, 0.72, 0, 1], delay: 0.8 }}
-            className="mt-4 sm:mt-6 font-geo text-[#d4a62a] text-3xl sm:text-4xl md:text-5xl"
-          >
-            of companies
-          </motion.p>
 
           <motion.p
             initial={{ opacity: 0 }}
@@ -662,7 +653,7 @@ function GalleryHomeSection({
   return (
     <section
       id="gallery"
-      className={`relative flex h-screen h-[100dvh] w-full flex-col items-center border-t border-white/[0.03] transition-colors duration-500 snap-section ${
+      className={`safe-fixed relative flex w-full flex-col items-center border-t border-white/[0.03] transition-colors duration-500 snap-section ${
         theme === "light" ? "bg-stone-100" : "bg-black"
       }`}
     >
@@ -675,7 +666,7 @@ function GalleryHomeSection({
         </p>
       </div>
 
-      <div className="relative z-0 flex-1 w-full min-h-0">
+      <div className="relative z-0 w-full min-h-0 max-lg:h-[70dvh] lg:flex-1">
         <DomeGallery
           images={galleryImages}
           fit={0.6}
@@ -708,7 +699,7 @@ function ContactHomeSection() {
   const [submitted, setSubmitted] = useState(false);
   const [email, setEmail] = useState("");
   const [emailSubmitted, setEmailSubmitted] = useState(false);
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isCompanyOpen, setIsCompanyOpen] = useState(false);
 
   const handleEmailSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -723,13 +714,9 @@ function ContactHomeSection() {
 
   const [form, setForm] = useState({
     firstName: "",
-    lastName: "",
     company: "",
-    title: "",
     phone: "",
     email: "",
-    pincode: "",
-    about: "",
   });
 
   const inputClass =
@@ -741,20 +728,16 @@ function ContactHomeSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.firstName || !form.lastName || !form.company || !form.email) return;
+    if (!form.firstName || !form.company || !form.email) return;
 
     setSubmitted(true);
     window.setTimeout(() => {
       setSubmitted(false);
       setForm({
         firstName: "",
-        lastName: "",
         company: "",
-        title: "",
         phone: "",
         email: "",
-        pincode: "",
-        about: "",
       });
     }, 2500);
   };
@@ -764,7 +747,7 @@ function ContactHomeSection() {
       id="contact"
       className="bg-[#0d0d0d] text-white"
     >
-      <div id="contact-form-section" className="snap-section min-h-screen h-[100dvh] flex flex-col justify-between px-6 md:px-10 lg:px-16 pt-6 pb-4 w-full overflow-y-auto no-scrollbar">
+      <div id="contact-form-section" className="snap-section safe-fixed flex flex-col justify-between site-px pt-6 pb-4 w-full overflow-y-auto no-scrollbar">
         <div className="mx-auto max-w-7xl w-full flex-grow flex flex-col justify-center py-4">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -806,24 +789,19 @@ function ContactHomeSection() {
                     className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2 md:gap-y-5"
                   >
                     <input placeholder="First name" aria-label="First name" value={form.firstName} onChange={(e) => handleChange("firstName", e.target.value)} className={inputClass} />
-                    <input placeholder="Last name" aria-label="Last name" value={form.lastName} onChange={(e) => handleChange("lastName", e.target.value)} className={inputClass} />
-                    <input placeholder="Company" aria-label="Company" value={form.company} onChange={(e) => handleChange("company", e.target.value)} className={inputClass} />
-                    <input placeholder="Title" aria-label="Title" value={form.title} onChange={(e) => handleChange("title", e.target.value)} className={inputClass} />
-                    <input type="tel" placeholder="Phone" aria-label="Phone" value={form.phone} onChange={(e) => handleChange("phone", e.target.value)} className={inputClass} />
-                    <input type="email" placeholder="Email" aria-label="Email" value={form.email} onChange={(e) => handleChange("email", e.target.value)} className={inputClass} />
-                    <input placeholder="Pincode" aria-label="Pincode" value={form.pincode} onChange={(e) => handleChange("pincode", e.target.value)} className={inputClass} />
                     <div className="relative">
                       <button
                         type="button"
-                        onClick={() => setIsAboutOpen((prev) => !prev)}
+                        aria-label="Company"
+                        onClick={() => setIsCompanyOpen((prev) => !prev)}
                         className="w-full flex items-center justify-between border-b border-white/20 text-white text-xl md:text-2xl lg:text-3xl py-4 outline-none transition-colors text-left font-bold cursor-pointer"
                       >
-                        <span className={!form.about ? "text-neutral-500" : "text-white"}>
-                          {form.about || "What would you like to build with us?"}
+                        <span className={!form.company ? "text-neutral-500" : "text-white"}>
+                          {form.company || "Company"}
                         </span>
                         <svg
                           viewBox="0 0 24 24"
-                          className={`h-5 w-5 stroke-current fill-none text-white transition-transform duration-300 ${isAboutOpen ? "rotate-180" : ""}`}
+                          className={`h-5 w-5 stroke-current fill-none text-white transition-transform duration-300 ${isCompanyOpen ? "rotate-180" : ""}`}
                           strokeWidth="2.5"
                         >
                           <path d="M12 4v16m0 0l-6-6m6 6l6-6" strokeLinecap="round" strokeLinejoin="round" />
@@ -831,7 +809,7 @@ function ContactHomeSection() {
                       </button>
 
                       <AnimatePresence>
-                        {isAboutOpen && (
+                        {isCompanyOpen && (
                           <motion.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
@@ -839,16 +817,16 @@ function ContactHomeSection() {
                             transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
                             className="overflow-hidden flex flex-col pt-2"
                           >
-                            {["Restaurant Consulting", "Digital Marketing Training", "Interior Design", "Pet Care Inquiry", "Partnership", "General Enquiry", "Something Else"].map((option) => (
+                            {["Consulting", "Artificial Intelligence", "Food & Beverages", "Education"].map((option) => (
                               <button
                                 key={option}
                                 type="button"
                                 onClick={() => {
-                                  handleChange("about", option);
-                                  setIsAboutOpen(false);
+                                  handleChange("company", option);
+                                  setIsCompanyOpen(false);
                                 }}
                                 className={`w-full text-left py-3 text-xl md:text-2xl lg:text-3xl font-bold transition-colors cursor-pointer ${
-                                  form.about === option
+                                  form.company === option
                                     ? "text-white"
                                     : "text-neutral-500 hover:text-white"
                                 }`}
@@ -860,6 +838,8 @@ function ContactHomeSection() {
                         )}
                       </AnimatePresence>
                     </div>
+                    <input type="tel" placeholder="Phone" aria-label="Phone" value={form.phone} onChange={(e) => handleChange("phone", e.target.value)} className={inputClass} />
+                    <input type="email" placeholder="Email" aria-label="Email" value={form.email} onChange={(e) => handleChange("email", e.target.value)} className={inputClass} />
 
                     <div className="pt-4 md:col-span-2">
                       <button
@@ -892,7 +872,7 @@ function ContactHomeSection() {
               <p className="leading-relaxed">
                 BrandMonk Group
                 <br />
-                3rd Floor, Door No. 24, E. Venkatasamy Road
+                3rd Floor, Door No. 24, East Venkatasamy Road
                 <br />
                 R.S. Puram, Coimbatore — 641002
                 <br />
@@ -937,20 +917,20 @@ function DataPhilosophySection() {
   return (
     <section
       id="philosophy"
-      className="snap-section relative flex h-[100dvh] w-full flex-col overflow-hidden bg-white text-black"
+      className="snap-section safe-full relative flex w-full flex-col overflow-hidden bg-black text-white"
     >
       <DataBar />
-      <div className="flex min-h-0 flex-1 flex-col justify-center px-6 py-8 sm:px-10 lg:px-24">
+      <div className="site-px flex min-h-0 flex-1 flex-col justify-center py-8">
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.55, ease: [0.32, 0.72, 0, 1] }}
-          className="text-3xl font-black uppercase leading-none tracking-tight text-black sm:text-5xl lg:text-7xl"
+          className="text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl lg:text-7xl"
         >
           Monk Philosophy
         </motion.h2>
-        <div className="mt-6 grid max-w-6xl gap-4 text-[13px] leading-relaxed text-neutral-600 sm:mt-8 sm:gap-6 sm:text-base lg:grid-cols-2 lg:text-lg lg:leading-relaxed">
+        <div className="mt-6 grid max-w-6xl gap-4 text-[13px] leading-relaxed text-neutral-300 sm:mt-8 sm:gap-6 sm:text-base lg:grid-cols-2 lg:text-lg lg:leading-relaxed">
           {paragraphs.map((paragraph, index) => (
             <motion.p
               key={index}
@@ -1037,17 +1017,17 @@ function BusinessHomeSection() {
     <section
       ref={sectionRef}
       id="business"
-      className="relative flex min-h-[100dvh] flex-col justify-center bg-black px-6 py-4 text-white snap-section lg:h-[100dvh] lg:py-6"
+      className="site-px safe-full relative flex flex-col justify-center bg-black py-4 text-white snap-section lg:py-6"
     >
-      <div className="mx-auto grid min-h-0 w-full max-w-[1600px] flex-1 content-center items-center gap-3 lg:grid-cols-[360px_1fr] lg:gap-6">
+      <div className="relative mx-auto grid min-h-[72vh] w-full max-w-[1600px] flex-1 content-center items-center gap-3 lg:grid-cols-[360px_1fr] lg:gap-6">
         {/* Left: Heading + Category Pills */}
-        <aside className="flex flex-col justify-center lg:justify-start lg:pt-56 lg:-ml-4">
+        <aside className="flex flex-col justify-center lg:justify-end lg:self-center lg:h-auto lg:min-h-[72vh]">
           <motion.h2
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
-            className="mb-4 lg:mb-0 lg:absolute lg:left-10 lg:top-10 lg:z-10 text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-black tracking-tight leading-[1.05] text-white"
+            className="mb-4 lg:mb-0 text-3xl sm:text-4xl lg:text-6xl xl:text-7xl font-black tracking-tight leading-[1.05] text-white"
           >
             COG
             <br />
@@ -1055,6 +1035,17 @@ function BusinessHomeSection() {
             <br />
             MODEL
           </motion.h2>
+
+          <div className="lg:mt-auto">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1], delay: 0.1 }}
+            className="mb-4 w-full max-w-md text-justify text-xs leading-relaxed text-neutral-400 sm:text-sm lg:mb-6 lg:text-[15px]"
+          >
+            We operate a true cogwheel ecosystem where our companies don&apos;t just coexist, they build each other. CAFE brings the four together, keeping a piece of our culinary origins that keeps us connected to where it all began.
+          </motion.p>
 
           <motion.div
             className="grid grid-cols-2 items-stretch gap-2 w-full lg:flex lg:flex-col"
@@ -1090,10 +1081,11 @@ function BusinessHomeSection() {
               </motion.button>
             ))}
           </motion.div>
+          </div>
         </aside>
 
         {/* Right: Image Card with Overlay */}
-        <div className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] lg:h-[82vh] w-full overflow-hidden rounded-[20px] bg-neutral-900">
+        <div className="relative h-[40vh] sm:h-[50vh] md:h-[60vh] lg:h-[72vh] w-full overflow-hidden rounded-[20px] bg-neutral-900">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeBrand ? (activeBrand.bgImage || activeCategory.image) : activeCategory.image}

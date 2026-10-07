@@ -13,7 +13,10 @@ const storyParagraphs = [
 // natural), then group words by rendered line into overflow-hidden wrappers.
 // The reveal wipes each line left-to-right — like handwriting across the page.
 function splitWordLines(el: HTMLElement): HTMLSpanElement[] {
-  const text = el.textContent || "";
+  // Always re-split from the original text: line-boundary spaces are dropped
+  // by the first split, so splitting the live DOM again would merge words.
+  if (!el.dataset.originalText) el.dataset.originalText = el.textContent || "";
+  const text = el.dataset.originalText;
   el.textContent = "";
   const wordSpans: HTMLSpanElement[] = [];
   for (const token of text.split(/(\s+)/)) {
@@ -41,20 +44,18 @@ function splitWordLines(el: HTMLElement): HTMLSpanElement[] {
   }
 
   el.textContent = "";
-  return lines.map((lineWords) => {
+  return lines.map((lineWords, lineIndex) => {
     const wrap = document.createElement("span");
+    wrap.className = "story-line";
     wrap.style.display = "block";
     wrap.style.overflow = "hidden";
-    const inner = document.createElement("span");
-    inner.className = "story-line";
-    inner.style.display = "inline-block";
+    if (lineIndex === lines.length - 1) wrap.classList.add("story-line-last");
     lineWords.forEach((w, i) => {
-      inner.appendChild(w);
-      if (i < lineWords.length - 1) inner.appendChild(document.createTextNode(" "));
+      wrap.appendChild(w);
+      if (i < lineWords.length - 1) wrap.appendChild(document.createTextNode(" "));
     });
-    wrap.appendChild(inner);
     el.appendChild(wrap);
-    return inner;
+    return wrap;
   });
 }
 
@@ -86,15 +87,8 @@ export default function AboutUsSection() {
       };
 
       setCircle();
-      gsap.set(circle, { attr: { fill: "#ffffff" } });
       gsap.set(content, { autoAlpha: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : 24 });
 
-      if (reducedMotion) {
-        gsap.set(circle, { autoAlpha: 0 });
-        return;
-      }
-
-      const reveal = { r: geometry().startRadius };
       let lineEls: HTMLSpanElement[] = [];
       let timeline: gsap.core.Timeline;
       let inView = false;
@@ -104,41 +98,51 @@ export default function AboutUsSection() {
         content.querySelectorAll<HTMLElement>(".story-para").forEach((p) => {
           lineEls.push(...splitWordLines(p));
         });
-        gsap.set(lineEls, { clipPath: "inset(0 100% 0 0)" });
       };
 
       const buildTimeline = () => {
+        const reveal = { r: geometry().startRadius };
         timeline = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
         timeline
           // The half-circle rises from the bottom edge and covers the screen.
           .to(reveal, {
             r: () => geometry().endRadius,
-            duration: 0.7,
+            duration: 0.45,
             ease: "power1.inOut",
             onUpdate: () => setCircle(reveal.r),
           })
           // The shape becomes the white page behind the story.
-          .to(circle, { attr: { fill: "#ffffff" }, duration: 0.55 }, "-=0.12")
-          .to(content, { autoAlpha: 1, y: 0, duration: 0.5 }, "<0.18")
-          // Each line is written on left to right, one after another.
-          .to(lineEls, { clipPath: "inset(0 0% 0 0)", duration: 1.2, stagger: 1.2, ease: "none" }, "-=0.15");
+          .to(circle, { attr: { fill: "#ffffff" }, duration: 0.25 }, "-=0.05")
+          // Content appears the moment the circle has covered the screen.
+          .to(content, { autoAlpha: 1, y: 0, duration: 0.25 }, "<0");
       };
 
       splitAll();
+
+      if (reducedMotion) {
+        gsap.set(circle, { autoAlpha: 0 });
+        gsap.set(stage, { backgroundColor: "#ffffff" });
+        return;
+      }
+
       buildTimeline();
 
+      // Fire when ~85% of the *visible part* is on screen. On mobile the
+      // section is taller than the viewport, so we measure against the
+      // smaller of the two — equivalent to the old 85% rule on desktop.
       const observer = new IntersectionObserver(([entry]) => {
-        const ratio = entry.intersectionRatio;
-        if (!inView && ratio >= 0.85) {
+        const base = Math.min(section.offsetHeight, window.innerHeight);
+        const covered = entry.intersectionRect.height / base;
+        if (!inView && covered >= 0.85) {
           // Section entered — the half-circle rises and reveals the story.
           inView = true;
           timeline.restart();
-        } else if (inView && ratio <= 0.4) {
-          // Section leaving — the circle sinks back so it can rise again.
+        } else if (inView && covered <= 0.05) {
+          // Section fully out of view — reset so it can rise again on return.
           inView = false;
           timeline.reverse();
         }
-      }, { threshold: [0, 0.4, 0.85, 1] });
+      }, { threshold: Array.from({ length: 21 }, (_, i) => i * 0.05) });
 
       observer.observe(section);
 
@@ -170,27 +174,25 @@ export default function AboutUsSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="relative h-screen w-full overflow-hidden bg-black text-white snap-section"
+      className="safe-full relative w-full overflow-hidden bg-white text-black snap-section"
     >
       <div
         ref={stageRef}
-        className="relative flex min-h-[100dvh] w-full items-start justify-center overflow-hidden bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/DSC01858.JPG')" }}
+        className="safe-full relative flex w-full items-start justify-center overflow-hidden bg-black"
       >
-        <div className="absolute inset-0 z-[1] bg-black/55" />
         <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible" aria-hidden="true">
-          <circle ref={circleRef} cx="0" cy="0" r="0" fill="#ffffff" fillOpacity="0.18" />
+          <circle ref={circleRef} cx="0" cy="0" r="0" fill="#ffffff" />
         </svg>
 
-        <div ref={contentRef} className="relative z-20 mx-auto w-full px-0 pb-8 pt-12 text-center sm:pt-16">
-          <h2 className="text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+        <div ref={contentRef} className="site-px safe-full relative z-20 mx-auto flex w-full flex-col pb-10 pt-12 text-center sm:pt-16">
+          <h2 className="text-4xl font-black uppercase leading-none tracking-tight text-black sm:text-5xl lg:text-6xl xl:text-7xl">
             Our Story
           </h2>
 
-          <div className="mt-[clamp(16rem,36vh,27rem)] w-full rounded-[24px] border border-white/20 bg-white/[0.08] p-3 text-left shadow-2xl backdrop-blur-xl sm:p-5 lg:p-6">
-            <div className="flex w-full flex-col gap-6 text-sm leading-relaxed text-white/90 sm:gap-8 sm:text-base sm:leading-[1.75] lg:text-lg lg:leading-[1.7]">
+          <div className="mt-10 w-full text-center sm:mt-14 lg:mt-16">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 text-base leading-relaxed text-black/80 sm:gap-8 sm:text-lg sm:leading-[1.7] lg:text-xl lg:leading-[1.65]">
               {storyParagraphs.map((paragraph, index) => (
-                <p key={index} className="story-para w-full break-normal hyphens-none">
+                <p key={index} className="story-para w-full break-normal hyphens-none text-justify">
                   {paragraph}
                 </p>
               ))}

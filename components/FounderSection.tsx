@@ -59,12 +59,12 @@ export default function FounderSection() {
   return (
     <section
       id="founder"
-      className="relative min-h-screen lg:h-screen w-full bg-black overflow-y-auto lg:overflow-hidden"
+      className="safe-full relative w-full bg-black border-t border-white/25 lg:h-[100svh] lg:overflow-hidden"
     >
-      <div className="mx-auto grid min-h-screen lg:h-full grid-cols-1 lg:grid-cols-2">
+      <div className="safe-full mx-auto grid grid-cols-1 lg:h-full lg:grid-cols-2">
         {/* Left: Content */}
         <div
-          className="flex flex-col lg:h-full lg:overflow-hidden px-8 py-8 sm:px-14 lg:px-16 lg:py-4 xl:px-24"
+          className="founder-left site-px flex flex-col lg:h-full py-8 lg:py-4"
         >
           <div className="my-auto">
           <motion.div
@@ -109,7 +109,7 @@ export default function FounderSection() {
             <div className="pt-1">
               <svg
                 viewBox={arunSignatureViewBox}
-                className="h-auto w-[min(180px,60vw)] overflow-visible"
+                className="founder-sig h-auto w-[min(180px,60vw)] overflow-visible"
                 role="img"
                 aria-label="Arun Brandmonk handwritten signature"
               >
@@ -177,8 +177,8 @@ export default function FounderSection() {
         </div>
 
         {/* Right: Large Portrait Framed Card */}
-        <div className="hidden lg:flex items-center justify-center h-full px-12 xl:px-24">
-          <div className="w-full max-w-[520px] rounded-[32px] bg-white p-3 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)]">
+        <div className="flex items-center justify-center lg:h-full px-6 pb-10 sm:px-12 lg:px-12 lg:pb-0 xl:px-24">
+          <div className="w-full max-w-sm rounded-[32px] bg-white p-3 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.6)] lg:max-w-[520px]">
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px]">
               <Image
                 src={founderPortrait}

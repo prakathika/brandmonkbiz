@@ -43,6 +43,15 @@ main.sphere-main {
   background: transparent;
 }
 
+/* On touch devices, let vertical swipes scroll the page past the gallery —
+   otherwise a full-width sphere traps native scrolling. Horizontal drags
+   still reach the sphere for rotation. */
+@media not all and (min-width: 1024px) {
+  main.sphere-main {
+    touch-action: pan-y;
+  }
+}
+
 .stage {
   width: 100%;
   height: 100%;
